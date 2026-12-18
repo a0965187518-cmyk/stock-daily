@@ -106,14 +106,15 @@ header h1{font-size:15px;font-weight:700;color:var(--dim);line-height:1.3}#clk{f
 .fc .r{display:grid;grid-template-columns:28px 1fr auto;gap:2px 10px;padding:12px 0;align-items:center}.fc .r+.r{border-top:1px solid var(--lift)}
 .fc .k{color:var(--dim);font-weight:700;align-self:start;padding-top:2px}.fc h3{margin:0;font-size:17px}.fc h3 small{color:var(--dim);font-weight:400;margin-left:4px}
 .sl{background:var(--card);border-radius:16px;padding:2px 16px}
-.sl .r{display:grid;grid-template-columns:minmax(76px,1fr) minmax(48px,1.3fr) auto;gap:4px 14px;padding:14px 0;align-items:center}.sl .r+.r{border-top:1px solid var(--lift)}
+.sl .r{display:grid;grid-template-columns:minmax(96px,1fr) minmax(0,2.4fr) auto;gap:4px 14px;padding:14px 0;align-items:center}.sl .r+.r{border-top:1px solid var(--lift)}
 .sl h3{margin:0;font-size:17px;line-height:1.3}.sl small{display:block;font-size:13px;line-height:1.4}.sl h3 small{display:inline-block;font-weight:400;color:var(--dim)}.sl .nm>small{margin-top:6px}.sl .nm b{font-size:16px}
-.sl .gr svg{display:block;width:100%;height:56px}
+.sl .gr{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sl .gr small{text-align:center;margin-bottom:4px}
+.sl .gr svg{display:block;width:100%;height:56px}.sl .no{display:grid;place-items:center;height:56px;border-radius:8px;background:var(--lift);color:var(--dim);font-size:13px}
 .sl .pc{display:grid;grid-template-columns:78px 78px;gap:8px;text-align:right}.sl .pc>div>*{display:block;white-space:nowrap}
 .sl .p{font-size:18px;font-weight:900;line-height:1.5}.sl .pc b{font-size:14px;line-height:1.5}.sl .w{color:var(--dim);font-size:15px;line-height:1.6}
 .sl .nt{grid-column:1/-1;margin:0;font-size:13px;color:var(--dim)}
 @media(min-width:640px){.sl .r{gap:4px 24px}.sl .pc{grid-template-columns:100px 100px;gap:16px}.sl .p{font-size:21px}}
-@media(max-width:400px){.sl{padding:2px 12px}.sl .r{column-gap:8px}.sl .pc{grid-template-columns:70px 70px;gap:4px}.sl .p{font-size:16px}}
+@media(max-width:559px){.sl .r{grid-template-columns:1fr auto;row-gap:10px}.sl .gr{grid-row:2;grid-column:1/-1}}
 .ft{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:26px 0 4px}.ft h2{margin:0}
 #mine summary{margin:0}
 </style>
@@ -242,7 +243,7 @@ r.h=o.h.filter(x=>x&&CODE.test(x.c)&&num(x.s)).map(x=>({c:x.c,n:typeof x.n=='str
 for(const k of['cash','prop','loan','card','exp','inv','gr'])r[k]=num(o[k]);
 r.log=(Array.isArray(o.log)?o.log:[]).filter(x=>x&&num(x.n)).map(x=>({c:CODE.test(x.c)?x.c:'',t:/^\d{4}-\d\d-\d\d$/.test(x.t)?x.t:'',n:num(x.n)}));
 const d=o.dv||{};r.dv={c:CODE.test(d.c)?d.c:'',p:num(d.p),s:num(d.s),f:num(d.f),n:d.n!==false};return r};
-const main=([raw,HIST])=>{
+const main=([raw,HIST,DAY])=>{
 const D=safe(raw),N=D.news,L=D.ledger,S=D.names,Q=D.quotes||{};
 const cls=d=>d=="利多"||d=="偏多"?"up":d=="利空"||d=="偏空"?"down":"flat",nm=c=>S[c]?S[c]+" "+c:c;
 const card=n=>`<details class="card nw" id="nw-${n.id}"><summary>${n.company?`<b style="display:block;font-size:20px;line-height:1.3;margin-bottom:6px">${n.company}</b>`:''}<div class="row"><span class="tag ${cls(n.direction)}">${n.direction}</span><small>信心${n.confidence}．${n.horizon}</small></div><h3>${n.title}</h3>${n.company?`<p style="margin-bottom:4px">${n.fact}</p>`:''}<span class="more">看影響分析</span></summary><div class="body">${n.company?'':`<p><b class="k">發生什麼事</b>${n.fact}</p>`}<div><b class="k" style="margin-bottom:6px">影響路徑（推論）</b><div class="flow">${n.flow.map(f=>`<span>${f}</span>`).join('<svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 1h14L8 11z"/></svg>')}</div></div><p>${n.why}</p><p><b class="k">市場反映了嗎（推論）</b>${n.priced}</p><div><b class="k">相關股票</b><div class="chips">${n.stocks.map(c=>`<span class="tag">${nm(c)}</span>`).join('')}</div></div><p class="s">來源：${n.sources.map(x=>`<a href="${url(x.url)}">${x.name}</a>`).join('、')}</p></div></details>`;
@@ -283,12 +284,12 @@ $('sv').innerHTML=[['台股',v=>/^\d/.test(v.code)],['美股',v=>!/^\d/.test(v.c
 const watch=()=>{$('sug').innerHTML=Object.keys(S).filter(c=>!W.includes(c)).slice(0,5).map(c=>`<button data-add="${c}">＋ ${S[c]}</button>`).join('');
 $('wl').innerHTML=W.map(c=>{const h=N.filter(n=>n.stocks.includes(c));return `<div class="card"><div class="row between"><h3>${esc(nm(c))}</h3><button class="del" data-del="${esc(c)}" aria-label="移除 ${esc(nm(c))}">移除</button></div>${h.map(n=>`<div class="hit"><span class="tag ${cls(n.direction)}">${n.direction}</span><span>${n.title}</span></div>`).join('')||'<p class="s">今天沒有相關的重大新聞。</p>'}</div>`}).join('')||'<p>還沒有股票，輸入代號加入第一檔。</p>'};
 const IX=['TWII','IXIC'],TOP=D.top||{tw:D.forecast.tw.rows.map(r=>r.code).filter(c=>!IX.includes(c)),us:D.forecast.us.rows.map(r=>r.code).filter(c=>!IX.includes(c))};
-const spark=V=>{if(V.length<2)return '';const lo=Math.min(...V),hi=Math.max(...V),Y=v=>4+(hi-v)/((hi-lo)||1)*40,X=i=>3+i*(114/(V.length-1)),k='var(--'+(V.at(-1)>=V[0]?'up':'down')+')',p=V.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
-return `<svg viewBox="0 0 120 48" preserveAspectRatio="none" role="img" aria-label="近 ${V.length} 個交易日走勢，最高 ${fmt(hi)}，最低 ${fmt(lo)}"><path d="${p}L117 48L3 48Z" fill="${k}" opacity=".14"/><path d="${p}" fill="none" stroke="${k}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`};
+const svg=(V,last,f,label)=>{const A=[...V,last,...(f?[f.pred,f.lo,f.hi]:[])].filter(v=>v!=null),lo=Math.min(...A),hi=Math.max(...A),Y=v=>(4+(hi-v)/((hi-lo)||1)*48).toFixed(1),w=f?84:117,X=i=>(3+i*((w-3)/(V.length-1))).toFixed(1),end=V.at(-1),col=d=>'var(--'+(d>0?'up':d<0?'down':'flat')+')',ln='fill="none" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"',p=V.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join('');
+return `<svg viewBox="0 0 120 56" preserveAspectRatio="none" role="img" aria-label="${label}">`+(f?`<path d="M${w} ${Y(end)}L117 ${Y(f.hi)}V${Y(f.lo)}Z" fill="${col(f.pred-end)}" opacity=".25"/><path d="${p}" ${ln} stroke="#8fbcff"/><path d="M${w} ${Y(end)}L117 ${Y(f.pred)}" ${ln} stroke="${col(f.pred-end)}" stroke-dasharray="4 3"/>`:`<path d="${p}L117 56L3 56Z" fill="${col(end-last)}" opacity=".14"/><path d="M3 ${Y(last)}H117" ${ln} stroke="#8b8894" stroke-dasharray="3 3"/><path d="${p}" ${ln} stroke="${col(end-last)}"/>`)+'</svg>'};
 const cell=(t,v,last)=>{const r=v==null||!last?null:+((v/last-1)*100).toFixed(2);return `<div><small>${t[0]}</small>${v==null?`<span class="w">${t[1]}</span><span class="w">${t[1]}</span>`:`<span class="p num">${fmt(v)}</span><b class="num ${r>0?'up':r<0?'down':'flat'}">${r==null?'':(r>0?'+':'')+r.toFixed(2)+'%'}</b>`}</div>`};
 $('fc').innerHTML=['tw','us'].map(g=>{const G=D.forecast[g];return `<div class="ft"><h2>${g=='tw'?'台股':'美股'}熱門 TOP10</h2><b>${G.target}</b></div><p class="old" data-g="${g}" hidden>這份預測的日期已經過了，等待下次更新。</p><div class="sl">${TOP[g].map(c=>{const x=G.rows.find(r=>r.code==c),q=Q[c],h=HIST[c]||{},ds=Object.keys(h).sort(),
-close=x?.close??h[G.date]??null,last=x?.last??h[ds.filter(d=>d<G.date).at(-1)]??q?.prev??null,V=ds.length?ds.slice(-20).map(d=>h[d]):x?.h||[];
-return `<div class="r"><div class="nm"><h3>${S[c]||c} <small class="num">${c}</small></h3><small>前一天收盤</small><b class="num">${last==null?'—':fmt(last)}</b></div><div class="gr">${spark(V)}</div><div class="pc">${cell(['今日預測','尚無'],x?.pred,last)}${cell(['今日收盤價','待收盤'],close,last)}</div>${x?.note?`<p class="nt">${x.note}</p>`:''}</div>`}).join('')}</div><p class="s" style="margin-top:8px">走勢圖為近 20 個交易日。${G.method}</p>`}).join('');
+close=x?.close??h[G.date]??null,last=x?.last??h[ds.filter(d=>d<G.date).at(-1)]??q?.prev??null,V=x?.h||[],T=DAY[c]?.date==G.date?DAY[c].v:null;
+return `<div class="r"><div class="nm"><h3>${S[c]||c} <small class="num">${c}</small></h3><small>前一天收盤</small><b class="num">${last==null?'—':fmt(last)}</b></div><div class="gr"><div><small>預測</small>${V.length>1?svg(V,x.last,x,`近 ${V.length} 個交易日走勢，預測 ${fmt(x.pred)}，範圍 ${fmt(x.lo)} 到 ${fmt(x.hi)}`):'<span class="no">尚無</span>'}</div><div><small>今日走勢</small>${T&&last!=null?svg(T,last,null,`今日盤中走勢，最高 ${fmt(Math.max(...T))}，最低 ${fmt(Math.min(...T))}，前一天收盤 ${fmt(last)}`):'<span class="no">待收盤</span>'}</div></div><div class="pc">${cell(['今日預測','尚無'],x?.pred,last)}${cell(['今日收盤價','待收盤'],close,last)}</div>${x?.note?`<p class="nt">${x.note}</p>`:''}</div>`}).join('')}</div><p class="s" style="margin-top:8px">預測圖：藍線是近 20 個交易日，虛線是預測，色塊是可能範圍。今日走勢：收盤後更新，橫虛線是前一天收盤。${G.method}</p>`}).join('');
 $('fs').innerHTML='<b>準不準？</b>'+D.forecast.score;
 const save=()=>{set('watch',W);watch();news()};
 const add=c=>{c=c.trim().toUpperCase();if(!/^[A-Z0-9.]{1,10}$/.test(c))return $('msg').textContent='請輸入股票代號，例如 2330 或 NVDA。';if(W.includes(c))return $('msg').textContent=nm(c)+' 已經在清單裡。';W.unshift(c);$('msg').textContent='已加入 '+nm(c)+'。';$('code').value='';save()};
@@ -367,7 +368,7 @@ const start=d=>{tick();setInterval(tick,1000);document.addEventListener('visibil
 hot?.ready?hot.ready(start):start(hot?.data??{});
 };
 const load=f=>fetch(f,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
-Promise.all([load('data.json'),load('model.json').catch(()=>({}))]).then(main).catch(()=>{$('date').textContent='資料載入失敗';document.querySelector('main').innerHTML='<div class="card" style="margin-top:16px"><h2 style="margin-top:0">資料沒有載入</h2><p>可能是網路不穩。你的資產紀錄還在這台裝置裡，沒有遺失。</p><button style="margin-top:12px" onclick="location.reload()">重新載入</button></div>'});
+Promise.all([load('data.json'),load('model.json').catch(()=>({})),load('intraday.json').catch(()=>({}))]).then(main).catch(()=>{$('date').textContent='資料載入失敗';document.querySelector('main').innerHTML='<div class="card" style="margin-top:16px"><h2 style="margin-top:0">資料沒有載入</h2><p>可能是網路不穩。你的資產紀錄還在這台裝置裡，沒有遺失。</p><button style="margin-top:12px" onclick="location.reload()">重新載入</button></div>'});
 }
 </script>
 </body>

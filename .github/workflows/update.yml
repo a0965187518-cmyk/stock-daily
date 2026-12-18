@@ -46,7 +46,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/data.json web/model.json
+          git add web/data.json web/model.json web/intraday.json
           if git diff --cached --quiet; then echo "沒有變動"; exit 0; fi
           git commit -m "自動更新 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
           git pull --rebase origin main

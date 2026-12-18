@@ -76,6 +76,7 @@ stock-daily/
 ├─ web/
 │  ├─ index.html             整個網頁（畫面與程式）
 │  ├─ data.json              新聞、預測、對帳、行事曆、配息
+│  ├─ intraday.json          今日盤中走勢，圖表用
 │  └─ model.json             歷史收盤價，預測用
 ├─ tools/
 │  ├─ auto.py                全自動更新（排程呼叫）
