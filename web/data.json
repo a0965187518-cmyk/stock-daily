@@ -1,5 +1,5 @@
 {
- "asof": "12/18 01:16",
+ "asof": "12/18 15:08",
  "verdict": {
   "target": "12/18（五）初步",
   "title": "中性偏多",
@@ -10,8 +10,9 @@
    "micron",
    "ingrasys"
   ],
-  "last": "12/17 開盤前預測「偏多」，結果加權指數收漲 3.80%，方向正確。",
-  "date": "2026-12-18"
+  "last": "今天開盤前預測中性偏多，加權指數收漲 0.44%，方向正確。",
+  "date": "2026-12-18",
+  "done": true
  },
  "markets": {
   "twTime": "12/18 收盤",
@@ -532,6 +533,39 @@
    ],
    "short": "台積電德州廠",
    "company": "台積電"
+  },
+  {
+   "id": "micronresult",
+   "short": "美光財報",
+   "company": "美光",
+   "direction": "利空",
+   "score": -1,
+   "title": "美光財報創新高，但盤後股價下跌",
+   "confidence": "中",
+   "horizon": "當日到數週",
+   "fact": "美光 12/17 美股盤後公布上季營收 636.1 億美元、每股純益 39.93 美元，都高於預期，並預告下一季再創新高。但盤後股價一度跌約 6% 到 8%。",
+   "flow": [
+    "美光盤後下跌",
+    "記憶體股情緒轉弱",
+    "南亞科、華邦電可能承壓"
+   ],
+   "why": "市場關注新產能成本上升與毛利率後續擴張速度，好財報沒有換來股價上漲。",
+   "priced": "美光財報前已大漲，盤後下跌有獲利了結成分。今晚正式交易的走勢仍待觀察。",
+   "stocks": [
+    "MU",
+    "2408",
+    "2344"
+   ],
+   "sources": [
+    {
+     "name": "GlobeNewswire",
+     "url": "https://www.globenewswire.com/news-release/2026/12/17/3424043/14450/en/micron-technology-inc-reports-record-results-for-the-first-quarter-of-fiscal-2027.html"
+    },
+    {
+     "name": "Investing.com",
+     "url": "https://ng.investing.com/news/stock-market-news/earnings-call-transcript-micron-tops-q1-2027-estimates-shares-swing-lower-93CH-2867414"
+    }
+   ]
   }
  ],
  "trump": [
@@ -560,18 +594,6 @@
   "down": "美股尾盤翻黑，或美光財測不如預期。"
  },
  "calendar": [
-  {
-   "date": "2026-12-18",
-   "time": "05:30",
-   "title": "美光財報",
-   "note": "牽動記憶體與 AI 股"
-  },
-  {
-   "date": "2026-12-18",
-   "time": "時間未定",
-   "title": "日本央行利率決議",
-   "note": "影響日圓與亞股資金"
-  },
   {
    "date": "2026-12-18",
    "time": "美股盤中",
@@ -1401,7 +1423,8 @@
       23106.43,
       23448.5,
       24420.1797
-     ]
+     ],
+     "note": "今晚是四巫日，期權同日到期，成交量與波動可能放大。"
     },
     {
      "code": "NVDA",
@@ -1557,7 +1580,8 @@
       743.26,
       801.79,
       859.81
-     ]
+     ],
+     "note": "財報優於預期，但盤後一度跌約 6% 到 8%，今晚波動可能很大。"
     },
     {
      "code": "AMD",
@@ -1802,7 +1826,7 @@
    ]
   }
  ],
- "updated": "2026-12-18T01:16:00+08:00",
+ "updated": "2026-12-18T15:08:00+08:00",
  "div": {
   "2330": [
    [
