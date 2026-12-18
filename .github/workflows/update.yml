@@ -1,0 +1,71 @@
+# 雲端自動更新：電腦不用開。GitHub 的排程可能延遲數十分鐘，所以開盤前提早到 07:30 執行。
+#   台北 07:30（週一到週五）= UTC 前一天 23:30（週日到週四）→ auto.py am
+#   台北 14:40（週一到週五）= UTC 06:40                     → auto.py pm
+# 更新後把 web/ 發布到 GitHub Pages。手動執行：Actions → 每日更新 → Run workflow
+name: 每日更新
+
+on:
+  schedule:
+    - cron: "30 23 * * 0-4"
+    - cron: "40 6 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "now 依時間自動判斷；am 開盤前；pm 收盤後；check 只檢查；publish 只重新發布網頁"
+        type: choice
+        options: [now, am, pm, check, publish]
+        default: now
+  push:
+    branches: [main]
+    paths: ["web/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: stock-daily
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.event_name != 'push' && inputs.mode != 'publish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 更新股價、預測與對帳
+        env:
+          MODE: ${{ github.event_name == 'schedule' && (github.event.schedule == '30 23 * * 0-4' && 'am' || 'pm') || inputs.mode }}
+        run: python -X utf8 tools/auto.py "$MODE"
+      - name: 儲存結果
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/data.json web/model.json
+          if git diff --cached --quiet; then echo "沒有變動"; exit 0; fi
+          git commit -m "自動更新 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+  deploy:
+    needs: update
+    if: always() && (needs.update.result == 'success' || needs.update.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: pages
+        uses: actions/deploy-pages@v4
