@@ -2,7 +2,7 @@
 import json,math,sys
 mode,day=sys.argv[1:3]
 M=json.load(open('model.json'));D=json.load(open('data.json'))
-TW=['TWII','2330','2317','2454','2308','2382'];US=['IXIC','NVDA','TSM','MU','AMD','TSLA']
+TW=['TWII',*D['top']['tw']];US=['IXIC',*D['top']['us']]
 for k in M: M[k]=dict(sorted(M[k].items())[-90:])
 lst=lambda k:list(M[k].items())
 last=lambda k,f:([d for d in sorted(M[k]) if f(d)] or [None])[-1]
@@ -54,6 +54,7 @@ if mode!="settle":
 def mk(k):
     (a,p),(b,c)=lst(k)[-2:];ch=(c/p-1)*100;return dict(name=D['names'].get(k,k),value=f'{c:,.2f}'.removesuffix('.00') if k not in('TWII','IXIC','SOX') else f'{c:,.2f}',up=(c>p)-(c<p),change=f'{ch:+.2f}%')
 D['markets']['tw']=[mk(k) for k in TW];D['markets']['us']=[mk(k) for k in US]
+D['markets']['idx']=[dict(code=k,name=D['names'].get(k,k),dates=list(M[k])[-60:],h=list(M[k].values())[-60:]) for k in('TWII','IXIC')]
 D['markets']['twTime']=md(max(M['TWII']))+' 收盤';D['markets']['usTime']=md(max(M['IXIC']))+' 收盤'
 for o in D['markets']['other']:
     if o['name']=='費城半導體': o.update(mk('SOX'),name='費城半導體',time=md(max(M['SOX']))+' 收盤')

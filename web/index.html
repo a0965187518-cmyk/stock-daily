@@ -52,14 +52,11 @@ header h1{font-size:15px;font-weight:700;color:var(--dim);line-height:1.3}#clk{f
 
 <h2>市場</h2>
 <style>
-.mr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px 12px;padding:0 16px 6px;scroll-padding-left:16px;scrollbar-width:thin;scrollbar-color:#55545f transparent}
-.mr .card{flex:0 0 138px;padding:13px;scroll-snap-align:start}.mr .card:first-child{flex-basis:172px;background:#26344d}
-.mr .n{font-size:22px;font-weight:700;line-height:1.3;margin-top:3px}.mr .card:first-child .n{font-size:27px;line-height:1.1;margin:6px 0 2px}.mr b{font-size:15px}
-.mh{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;font-weight:700}
-@media(min-width:900px){.mr .card,.mr .card:first-child{flex:1 1 0}.mr .card:first-child{flex-grow:1.35}}
+#idx{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+#idx .card{padding:16px}#idx .n{font-size:32px;font-weight:900;line-height:1.15;margin:4px 0 2px}#idx .c{font-size:18px}
+#idx p{margin:10px 0 0;line-height:1.6}#idx svg{display:block;width:100%;height:auto;margin-top:12px}
 </style>
-<div class="mh"><span>台股</span><small id="tt"></small></div><div class="mr" id="m-tw" tabindex="0" role="group" aria-label="台股行情，可左右滑動"></div>
-<div class="mh"><span>美股</span><small id="ut"></small></div><div class="mr" id="m-us" tabindex="0" role="group" aria-label="美股行情，可左右滑動"></div>
+<div id="idx"><div class="card" id="i-tw"></div><div class="card" id="i-us"></div></div>
 
 <h2>行事曆</h2>
 <style>
@@ -87,8 +84,6 @@ header h1{font-size:15px;font-weight:700;color:var(--dim);line-height:1.3}#clk{f
 <div id="jp"><button data-jump="n1">全球大事</button><button data-jump="n2">公司發表</button><button data-jump="n3">股票影響</button></div>
 <h2 id="n1">全球重大新聞</h2>
 <div id="ng"></div>
-<style>#tr{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:0 16px 6px;scrollbar-width:thin;scrollbar-color:#55545f transparent}#tr .card{flex:1 0 235px;background:#26344d;padding:14px}#tr p{margin:6px 0 2px}</style>
-<h3 style="margin:16px 0 8px">川普說了什麼</h3><div id="tr" tabindex="0" role="group" aria-label="川普發言，可左右滑動"></div>
 <h2 id="n2">公司發表了什麼</h2>
 <div id="nc"></div>
 <h2 id="n3">哪些股票受影響</h2>
@@ -107,9 +102,11 @@ header h1{font-size:15px;font-weight:700;color:var(--dim);line-height:1.3}#clk{f
 
 <section id="v-watch" hidden>
 <style>
-.fc{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
-.fc .card{padding:14px}.fc .top{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:end}.fc .top>:nth-child(even){text-align:right}
-.fc .p{font-size:28px;font-weight:900;line-height:1.2}.fc .c{font-size:18px}.fc svg{display:block;width:100%;height:auto;margin-top:8px}
+.fc{background:var(--card);border-radius:16px;padding:2px 16px}
+.fc .r{display:grid;grid-template-columns:28px 1fr auto;gap:2px 10px;padding:12px 0;align-items:center}.fc .r+.r{border-top:1px solid var(--lift)}
+.fc .k{color:var(--dim);font-weight:700;align-self:start;padding-top:2px}.fc h3{margin:0;font-size:17px}.fc h3 small{color:var(--dim);font-weight:400;margin-left:4px}
+.fc .v{text-align:right}.fc .v small{display:block}.fc .p{font-size:20px;font-weight:900;line-height:1.25}.fc .v b{display:block;font-size:15px}
+.fc .x{grid-column:2/-1;font-size:14px;color:var(--dim)}.fc .x .tag{margin-left:4px}
 .ft{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:26px 0 4px}.ft h2{margin:0}
 #mine summary{margin:0}
 </style>
@@ -187,28 +184,24 @@ summary.b{cursor:pointer;min-height:44px;display:flex;align-items:center;font-we
 <h2>配息</h2>
 <div class="card num" id="dv"></div>
 <p class="s" style="margin-top:10px" id="dvn"></p>
-<p class="s" style="margin-top:14px">你輸入的資料只存在這個瀏覽器，不會上傳，其他看到這個頁面的人也看不到。換裝置或清除瀏覽資料前，請先到右上角後台備份。</p>
+<p class="s" style="margin-top:14px">你輸入的資料只存在這個瀏覽器，不會上傳，其他看到這個頁面的人也看不到。換裝置或清除瀏覽資料後，需要重新輸入。</p>
 </section>
 
 <section id="v-backstage" hidden>
 <h2>後台</h2>
 <div class="card"><div class="row between"><span>漲跌顏色</span><button id="color" aria-pressed="false">紅漲綠跌</button></div></div>
 <div class="card" style="margin-top:10px"><h3>資料狀態</h3><p id="stt"></p><p class="s" id="an1"></p></div>
-<div class="card" style="margin-top:10px"><h3>資產備份</h3><p class="s" style="margin-bottom:10px">備份含有你的持股與金額，請勿傳給別人。在另一台裝置貼上後按還原，就能搬過去。</p>
-<textarea id="bk" rows="4" aria-label="備份內容" style="padding:10px" placeholder="按「產生備份」，或貼上先前的備份"></textarea>
-<div class="row" style="margin-top:10px"><button id="bmk" class="pri">產生備份</button><button id="bcp">複製</button><button id="brs">還原</button></div><p id="bmsg" class="s" role="status" style="margin-top:8px"></p></div>
 <h2>預測成績月曆</h2>
 <style>
 .stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 10px}.stat .card{padding:13px}.stat b{display:block;font-size:27px;line-height:1.2}
 #cg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}#cg small{text-align:center}
 #cg button,#cg i{font-style:normal;display:grid;justify-items:center;align-content:center;min-height:58px;padding:4px;border-radius:12px;background:var(--bg);line-height:1.25}#cg i{color:#77747c;background:none}#cg button b{font-size:21px}#cg [aria-pressed=true]{outline:2px solid var(--blue)}
 .cmp{display:grid;gap:10px}.cmp div{display:grid;grid-template-columns:104px 1fr 48px;gap:10px;align-items:center;font-size:15px}.cmp u{display:block;height:14px;border-radius:5px;background:var(--lift);overflow:hidden}.cmp u i{display:block;height:14px}.cmp b{text-align:right}
-#ld{display:grid;gap:10px;margin-top:10px}
+#ld>h3{margin:14px 0 8px}#ld .fc .r{grid-template-columns:28px 1fr auto}#ld .tag.hit{background:var(--blue);color:#10182a}#ld .tag.miss{background:#f2a98c;color:#2a1a14}
 </style>
 <div class="stat"><div class="card"><b id="s1"></b><small>方向命中率</small></div><div class="card"><b id="s2"></b><small>收盤在範圍內</small></div><div class="card"><b id="s3"></b><small>已累積天數</small></div></div>
 <div class="card"><div class="row between"><button id="cp" aria-label="上個月">‹</button><b id="ct"></b><button id="cn" aria-label="下個月">›</button></div><div id="cg"></div>
 <p class="s" style="margin-top:10px">✔ 當天三分之二以上方向對．△ 介於中間．✘ 三分之一以下．… 等收盤。點日期看明細。</p></div>
-<div class="card" style="margin-top:10px"><h3 style="margin-bottom:10px">有沒有贏過簡單猜法？</h3><div class="cmp" id="bl"></div><p class="s" id="bn" style="margin-top:10px"></p></div>
 <h2 id="lt">明細</h2><div id="ld"></div>
 <h2>怎麼算對</h2>
 <p>偏多：收盤高於基準價。偏空：收盤低於基準價。預測在開盤前寫下，之後不修改，錯的也會留著。同一天的股票常一起漲跌，所以要看累積天數；至少約 60 天，成績才比較可信。</p>
@@ -243,7 +236,7 @@ for(const k of['cash','prop','loan','card','exp','inv','gr'])r[k]=num(o[k]);
 r.log=(Array.isArray(o.log)?o.log:[]).filter(x=>x&&num(x.n)).map(x=>({c:CODE.test(x.c)?x.c:'',t:/^\d{4}-\d\d-\d\d$/.test(x.t)?x.t:'',n:num(x.n)}));
 const d=o.dv||{};r.dv={c:CODE.test(d.c)?d.c:'',p:num(d.p),s:num(d.s),f:num(d.f),n:d.n!==false};return r};
 const main=raw=>{
-const D=safe(raw),N=D.news,L=D.ledger,S=D.names;
+const D=safe(raw),N=D.news,L=D.ledger,S=D.names,Q=D.quotes||{};
 const cls=d=>d=="利多"||d=="偏多"?"up":d=="利空"||d=="偏空"?"down":"flat",nm=c=>S[c]?S[c]+" "+c:c;
 const card=n=>`<details class="card nw" id="nw-${n.id}"><summary>${n.company?`<b style="display:block;font-size:20px;line-height:1.3;margin-bottom:6px">${n.company}</b>`:''}<div class="row"><span class="tag ${cls(n.direction)}">${n.direction}</span><small>信心${n.confidence}．${n.horizon}</small></div><h3>${n.title}</h3>${n.company?`<p style="margin-bottom:4px">${n.fact}</p>`:''}<span class="more">看影響分析</span></summary><div class="body">${n.company?'':`<p><b class="k">發生什麼事</b>${n.fact}</p>`}<div><b class="k" style="margin-bottom:6px">影響路徑（推論）</b><div class="flow">${n.flow.map(f=>`<span>${f}</span>`).join('<svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 1h14L8 11z"/></svg>')}</div></div><p>${n.why}</p><p><b class="k">市場反映了嗎（推論）</b>${n.priced}</p><div><b class="k">相關股票</b><div class="chips">${n.stocks.map(c=>`<span class="tag">${nm(c)}</span>`).join('')}</div></div><p class="s">來源：${n.sources.map(x=>`<a href="${url(x.url)}">${x.name}</a>`).join('、')}</p></div></details>`;
 $('date').innerHTML='資料更新 '+D.asof;
@@ -254,7 +247,13 @@ $('why').innerHTML='<small>依據的報導</small>'+D.verdict.basis.map(id=>N.fi
 $('res').innerHTML=D.verdict.last;$('res').hidden=!D.verdict.last;
 $('sc-up').innerHTML=D.scenarios.up;$('sc-flat').innerHTML=D.scenarios.base;$('sc-down').innerHTML=D.scenarios.down;
 const mc=m=>`<div class="card"><span>${m.name}</span><div class="n num">${m.value}</div><b class="num ${m.up>0?'up':m.up<0?'down':'flat'}">${m.up>0?'▲':m.up<0?'▼':''} ${m.change}</b>${m.time?`<small>${m.time}</small>`:''}</div>`;
-$('m-tw').innerHTML=D.markets.tw.map(mc).join('');$('m-us').innerHTML=D.markets.us.map(mc).join('');$('ot').innerHTML=D.markets.other.map(mc).join('');
+$('ot').innerHTML=D.markets.other.map(mc).join('');
+const line=(V,ds,c)=>{const lo=Math.min(...V),hi=Math.max(...V),Y=v=>10+(hi-v)/((hi-lo)||1)*100,X=i=>4+i*(312/(V.length-1)),sd=s=>+s.slice(5,7)+'/'+ +s.slice(8),k='var(--'+c+')',p=V.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+return `<svg viewBox="0 0 320 136" role="img" aria-label="近 ${V.length} 個交易日走勢，最高 ${fmt(hi)}，最低 ${fmt(lo)}"><path d="${p}L${X(V.length-1)} 110L4 110Z" fill="${k}" opacity=".12"/><path d="${p}" fill="none" stroke="${k}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${X(V.length-1)}" cy="${Y(V.at(-1))}" r="4" fill="${k}"/><g fill="#b3b0ab" font-size="12"><text x="4" y="130">${sd(ds[0])}</text><text x="316" y="130" text-anchor="end">${sd(ds.at(-1))}</text><text x="8" y="${Y(hi)+12}">高 ${fmt(hi)}</text><text x="8" y="${Math.min(Y(lo)-4,106)}">低 ${fmt(lo)}</text></g></svg>`};
+const ixc=(code,m,g)=>{const I=(D.markets.idx||[]).find(x=>x.code==code)||D.forecast[g].rows.find(r=>r.code==code),V=I?.h||[],ds=I?.dates||[],f=D.forecast[g].rows.find(r=>r.code==code),n=20,ch=V.length>n?(V.at(-1)/V.at(-1-n)-1)*100:null,c=m.up>0?'up':m.up<0?'down':'flat';
+const txt=`收 <b class="num">${m.value}</b>，比前一天${m.up>0?'上漲':m.up<0?'下跌':'持平'} <b class="num ${c}">${m.change.replace(/^[+-]/,'')}</b>。`+(ch!=null?`近 ${n} 個交易日${ch>=0?'漲':'跌'} <span class="num">${Math.abs(ch).toFixed(1)}%</span>。`:'')+(f?`<br>${D.forecast[g].target}：<b class="num">${fmt(f.pred)}</b>（範圍 <span class="num">${fmt(f.lo)}～${fmt(f.hi)}</span>）${f.close!=null?`，實際 <span class="num">${fmt(f.close)}</span>，方向${(f.close>=f.last)==(f.pred>=f.last)?'對':'錯'}`:''}。`:'');
+return `<div class="row between"><b>${S[code]||code}</b><small id="${g}t"></small></div><div class="n num">${m.value}</div><b class="c num ${c}">${m.up>0?'▲':m.up<0?'▼':''} ${m.change}</b><p>${txt}</p>${V.length>1?line(V,ds,c):''}`};
+$('i-tw').innerHTML=ixc('TWII',D.markets.tw[0],'tw');$('i-us').innerHTML=ixc('IXIC',D.markets.us[0],'us');
 const part=tz=>Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,p.value]));
 const iso=p=>p.year+'-'+p.month+'-'+p.day,WD={Sun:'日',Mon:'一',Tue:'二',Wed:'三',Thu:'四',Fri:'五',Sat:'六'};
 const state=(tz,o,c,off)=>{const p=part(tz),t=p.hour+':'+p.minute;return /Sat|Sun/.test(p.weekday)||(off||[]).includes(iso(p))?'休市':t<o?'尚未開盤':t<c?'交易中':'已收盤'},past=(tz,dt,c)=>{const p=part(tz),n=iso(p);return n>dt||(n==dt&&p.hour+':'+p.minute>=c)};
@@ -265,9 +264,8 @@ $('cal').innerHTML=S.map(e=>{const d=day(e.date),[,m,dd]=e.date.split('-');retur
 $('cm').hidden=E.length<=7;$('cm').textContent=more?'收起':`看全部 ${E.length} 件`;$('cm').setAttribute('aria-expanded',more)};
 $('cm').onclick=()=>{more=!more;cal()};
 const tick=()=>{const p=part('Asia/Taipei');$('clk').textContent=`${+p.month}/${+p.day}（${WD[p.weekday]}）${p.hour}:${p.minute}:${p.second}`;
-if(cmin!=p.minute){cmin=p.minute;$('tt').innerHTML=state('Asia/Taipei','09:00','13:30',D.holidays.tw)+'．報價 '+D.markets.twTime;$('ut').innerHTML=state('America/New_York','09:30',(D.holidays.usEarly||[]).includes(iso(part('America/New_York')))?'13:00':'16:00',D.holidays.us)+'．報價 '+D.markets.usTime;cal();const F=D.forecast;const t0=iso(p);$('ov').hidden=!past('Asia/Taipei',D.verdict.date,'13:30')||(D.verdict.done&&t0==D.verdict.date);for(const e of document.querySelectorAll('[data-g]')){const f=F[e.dataset.g],us=e.dataset.g=='us';e.hidden=f.rows.every(r=>r.close!=null)||!past(us?'America/New_York':'Asia/Taipei',f.date,us?'16:00':'13:30')}const hr=Math.floor((Date.now()-Date.parse(D.updated))/36e5);$('date').innerHTML='資料更新 '+D.asof+(hr>=24?`<b style="color:#f3e7c9">．已 ${Math.floor(hr/24)} 天沒更新</b>`:'')}};
+if(cmin!=p.minute){cmin=p.minute;$('twt').innerHTML=state('Asia/Taipei','09:00','13:30',D.holidays.tw)+'．報價 '+D.markets.twTime;$('ust').innerHTML=state('America/New_York','09:30',(D.holidays.usEarly||[]).includes(iso(part('America/New_York')))?'13:00':'16:00',D.holidays.us)+'．報價 '+D.markets.usTime;cal();const F=D.forecast;const t0=iso(p);$('ov').hidden=!past('Asia/Taipei',D.verdict.date,'13:30')||(D.verdict.done&&t0==D.verdict.date);for(const e of document.querySelectorAll('[data-g]')){const f=F[e.dataset.g],us=e.dataset.g=='us';e.hidden=f.rows.every(r=>r.close!=null)||!past(us?'America/New_York':'Asia/Taipei',f.date,us?'16:00':'13:30')}const hr=Math.floor((Date.now()-Date.parse(D.updated))/36e5);$('date').innerHTML='資料更新 '+D.asof+(hr>=24?`<b style="color:#f3e7c9">．已 ${Math.floor(hr/24)} 天沒更新</b>`:'')}};
 $('ng').innerHTML=N.filter(n=>!n.company).map(card).join('');$('nc').innerHTML=N.filter(n=>n.company).map(card).join('');
-$('tr').innerHTML=D.trump.map(t=>`<div class="card"><span class="tag">${t.kind}</span><p><b>${t.title}</b></p><p class="s">${t.note} <a href="${url(t.url)}">來源</a></p></div>`).join('')||'<p>過去一天沒有查到與股市相關的重要發言。</p>';
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let A=norm(get('assets',null));if(!A||A.sample)A=norm(SAMPLE);let hide=get('hide',false),ed=-1,gone=null;
 const mine=()=>[...W,...(A.sample?[]:A.h.map(x=>x.c))];
@@ -279,7 +277,10 @@ const watch=()=>{$('sug').innerHTML=Object.keys(S).filter(c=>!W.includes(c)).sli
 $('wl').innerHTML=W.map(c=>{const h=N.filter(n=>n.stocks.includes(c));return `<div class="card"><div class="row between"><h3>${esc(nm(c))}</h3><button class="del" data-del="${esc(c)}" aria-label="移除 ${esc(nm(c))}">移除</button></div>${h.map(n=>`<div class="hit"><span class="tag ${cls(n.direction)}">${n.direction}</span><span>${n.title}</span></div>`).join('')||'<p class="s">今天沒有相關的重大新聞。</p>'}</div>`}).join('')||'<p>還沒有股票，輸入代號加入第一檔。</p>'};
 const chart=x=>{const V=x.h,Z=x.close!=null?[x.close]:[],lo=Math.min(...V,x.lo,...Z),hi=Math.max(...V,x.hi,...Z),Y=v=>14+(hi-v)/((hi-lo)||1)*96,X=i=>4+i*(228/(V.length-1)),px=268,up=x.pred>=x.last,k='var(--'+(up?'up':'down')+')',l=V.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(''),lx=X(V.length-1),sd=s=>+s.slice(5,7)+'/'+ +s.slice(8);
 return `<svg viewBox="0 0 320 134" role="img" aria-label="近 ${V.length} 個交易日收盤走勢，前收 ${fmt(x.last)}，預測 ${fmt(x.pred)}，區間 ${fmt(x.lo)} 到 ${fmt(x.hi)}"><path d="M${lx} ${Y(x.last)}L${px} ${Y(x.hi)}V${Y(x.lo)}Z" fill="${k}" opacity=".2"/><path d="${l}" fill="none" stroke="#8fbcff" stroke-width="2.5" stroke-linejoin="round"/><path d="M${lx} ${Y(x.last)}L${px} ${Y(x.pred)}" stroke="${k}" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M${px} ${Y(x.hi)}V${Y(x.lo)}" stroke="${k}" stroke-width="3" stroke-linecap="round"/><circle cx="${lx}" cy="${Y(x.last)}" r="3.5" fill="#f5f3ef"/><circle cx="${px}" cy="${Y(x.pred)}" r="5.5" fill="${k}"/>${x.close!=null?`<circle cx="${px}" cy="${Y(x.close)}" r="5" fill="#222228" stroke="#f5f3ef" stroke-width="2.5"/>`:''}<g fill="#b3b0ab" font-size="12"><text x="${px+8}" y="${Y(x.hi)+4}">${fmt(x.hi)}</text><text x="${px+8}" y="${Y(x.lo)+4}">${fmt(x.lo)}</text><text x="4" y="131">${sd(x.dates[0])}</text><text x="${lx}" y="131" text-anchor="middle">${sd(x.dates.at(-1))}</text><text x="${px}" y="131" text-anchor="middle">預測</text></g></svg>`};
-$('fc').innerHTML=['tw','us'].map(g=>{const G=D.forecast[g];return `<div class="ft"><h2>${G.title}</h2><b>${G.target}</b></div><p class="old" data-g="${g}" hidden>這份預測的日期已經過了，等待下次更新。</p><p class="s" style="margin-bottom:10px">${G.method}</p><div class="fc">${G.rows.map(x=>{const r=(x.pred/x.last-1)*100,c=r>0?'up':r<0?'down':'flat';return `<div class="card"><div class="top"><h3>${S[x.code]||x.code}</h3><small>前收 ${fmt(x.last)}</small><span class="p num">${fmt(x.pred)}</span><b class="c num ${c}">${r>0?'▲ +':r<0?'▼ ':''}${r.toFixed(1)}%</b></div>${chart(x)}${x.close!=null?`<p><b>實際收盤 <span class="num">${fmt(x.close)}</span></b> <span class="tag">${(x.close>=x.last)==(x.pred>=x.last)?'方向對':'方向錯'}．${x.close>=x.lo&&x.close<=x.hi?'在範圍內':'超出範圍'}</span></p>`:''}${x.note?`<p class="s">${x.note}</p>`:''}</div>`}).join('')}</div>`}).join('');
+const IX=['TWII','IXIC'],TOP=D.top||{tw:D.forecast.tw.rows.map(r=>r.code).filter(c=>!IX.includes(c)),us:D.forecast.us.rows.map(r=>r.code).filter(c=>!IX.includes(c))};
+$('fc').innerHTML=['tw','us'].map(g=>{const G=D.forecast[g];return `<div class="ft"><h2>${g=='tw'?'台股':'美股'}熱門 TOP10</h2><b>${G.target}</b></div><p class="old" data-g="${g}" hidden>這份預測的日期已經過了，等待下次更新。</p><div class="fc">${TOP[g].map((c,i)=>{const x=G.rows.find(r=>r.code==c),q=Q[c];
+if(!x)return `<div class="r"><span class="k num">${i+1}</span><h3>${S[c]||c}<small>${c}</small></h3><div class="v"><span class="p num">${q?fmt(q.price):'—'}</span><small>${q?q.time:''}</small></div><div class="x">下個交易日開始預測</div></div>`;
+const r=(x.pred/x.last-1)*100,k=r>0?'up':r<0?'down':'flat';return `<div class="r"><span class="k num">${i+1}</span><h3>${S[c]||c}<small>${c}</small></h3><div class="v"><span class="p num">${fmt(x.pred)}</span><b class="num ${k}">${r>0?'▲ +':r<0?'▼ ':''}${r.toFixed(1)}%</b></div><div class="x num">前收 ${fmt(x.last)}．範圍 ${fmt(x.lo)}～${fmt(x.hi)}${x.close!=null?`<br>收盤 ${fmt(x.close)}<span class="tag">${(x.close>=x.last)==(x.pred>=x.last)?'方向對':'方向錯'}</span>`:''}${x.note?`<br>${x.note}`:''}</div></div>`}).join('')}</div><p class="s" style="margin-top:8px">${G.method}</p>`}).join('');
 $('fs').innerHTML='<b>準不準？</b>'+D.forecast.score+'色帶是可能的收盤範圍，不是保證。';
 const save=()=>{set('watch',W);watch();news()};
 const add=c=>{c=c.trim().toUpperCase();if(!/^[A-Z0-9.]{1,10}$/.test(c))return $('msg').textContent='請輸入股票代號，例如 2330 或 NVDA。';if(W.includes(c))return $('msg').textContent=nm(c)+' 已經在清單裡。';W.unshift(c);$('msg').textContent='已加入 '+nm(c)+'。';$('code').value='';save()};
@@ -289,7 +290,7 @@ if(d.jump){$(d.jump).scrollIntoView({block:'start'})}else if(d.open){const e=$('
 else if(d.del){const i=W.indexOf(d.del);W.splice(i,1);save();$('msg').innerHTML=`已移除 ${esc(nm(d.del))}。 <button data-undo="${esc(d.del)}" data-i="${i}">復原</button>`}
 else if(d.undo){if(!W.includes(d.undo))W.splice(+d.i,0,d.undo);$('msg').textContent='已復原。';save()}
 else if(b.id=='color'){us=!us;set('us',us);paint()}});
-const Q=D.quotes||{},FX=+D.fx?.rate||32,usd=c=>/^[A-Z]/.test(c);
+const FX=+D.fx?.rate||32,usd=c=>/^[A-Z]/.test(c);
 const m$=n=>hide?'••••':(n<0?'-':'')+'NT$'+Math.round(Math.abs(n)).toLocaleString('en-US'),sg=n=>n>0?'up':n<0?'down':'flat',ar=n=>n>0?'▲ ':n<0?'▼ ':'',pct=n=>(n>0?'+':'')+n.toFixed(2)+'%';
 const calc=()=>{const H=A.h.map(x=>{const q=Q[x.c],p=q?+q.price:x.p,r=usd(x.c)?FX:1,val=p*x.s*r;return{...x,q,p,r,val,cost:x.k*x.s*r,day:q?(q.price-q.prev)*x.s*r:0,div:x.d*x.s*r}}),sum=k=>H.reduce((a,b)=>a+b[k],0),st=sum('val');return{H,st,day:sum('day'),div:sum('div'),net:st+A.cash+A.prop-A.loan-A.card}};
 const keep=()=>{set('assets',A);asset()};
@@ -338,16 +339,12 @@ if(d.ed){ed=+d.ed;const x=A.h[ed];form(x);$('hsum').textContent='修改 '+x.c;$(
 else if(d.rm){own();const i=+d.rm;gone=[i,A.h.splice(i,1)[0]];formOff();keep();news();$('amsg').innerHTML=`已刪除 ${lab(gone[1])}。 <button data-back="1">復原</button>`}
 else if(d.back&&gone){A.h.splice(gone[0],0,gone[1]);gone=null;$('amsg').textContent='已復原。';keep();news()}});
 $('stt').innerHTML='資料更新 '+D.asof;$('an1').innerHTML=$('an2').innerHTML=D.auto;
-$('bmk').onclick=()=>{$('bk').value=JSON.stringify(A);$('bmsg').textContent='已產生。複製後存到安全的地方。'};
-$('bcp').onclick=()=>{if(!$('bk').value)$('bk').value=JSON.stringify(A);(navigator.clipboard?.writeText($('bk').value)||Promise.reject()).then(()=>$('bmsg').textContent='已複製。').catch(()=>{$('bk').select();$('bmsg').textContent='無法自動複製，請手動複製上面選取的文字。'})};
-$('brs').onclick=()=>{let o=null;try{o=norm(JSON.parse($('bk').value))}catch{}if(!o)return $('bmsg').textContent='這不是有效的備份，原本的資料沒有變動。';const old=A;A=o;keep();news();$('bk').value=JSON.stringify(old);$('bmsg').textContent='已還原。先前的資料放在上面的欄位，再按一次還原可以換回來。'};
 const dir=(c,x)=>c=='偏多'?x.close>x.base:x.close<x.base,ok=x=>dir(x.call,x),done=L.filter(x=>x.close!=null),rate=f=>done.length?Math.round(done.filter(f).length/done.length*100):null,pt=n=>n==null?'尚無':n+'%',rg=done.filter(x=>x.lo);
 $('s1').textContent=pt(rate(ok));$('s2').textContent=rg.length?Math.round(rg.filter(x=>x.close>=x.lo&&x.close<=x.hi).length/rg.length*100)+'%':'尚無';const nd=new Set(done.map(x=>x.day)).size;$('s3').textContent=nd;
-$('bl').innerHTML=[['這個系統',rate(ok),'var(--blue)'],['每天都猜漲',rate(x=>dir('偏多',x)),'#8b8894'],['跟昨天同方向',rate(x=>dir(x.mom,x)),'#8b8894']].map(([n,r,c])=>`<div><span>${n}</span><u><i style="width:${r||0}%;background:${c}"></i></u><b class="num">${pt(r)}</b></div>`).join('');
-$('bn').textContent=nd<60?`目前只有 ${nd} 天，還看不出差別。`:'';
 let mo0=L.length?L.at(-1).day.slice(0,7):iso(part('Asia/Taipei')).slice(0,7),sel=null;
-const led=()=>{const X=[...L].reverse().filter(x=>!sel||x.day==sel).slice(0,60);$('lt').textContent=sel?`${+sel.slice(5,7)}/${+sel.slice(8)} 明細`:'最近明細';
-$('ld').innerHTML=X.map(x=>`<div class="card"><div class="row between"><h3>${x.name}</h3><span class="tag">${x.close==null?'待收盤':ok(x)?'命中':'失誤'}</span></div><p><b class="${cls(x.call)}">${x.call}</b>．基準價 <span class="num">${fmt(x.base)}</span>${x.close==null?'':`．收盤 <span class="num">${fmt(x.close)}</span>`}${x.pred?`．預測 <span class="num">${fmt(x.pred)}</span>（${fmt(x.lo)}～${fmt(x.hi)}）`:''}</p><p class="s">${x.day} 開盤前．${x.why}</p></div>`).join('')||'<p>還沒有紀錄。</p>'};
+const led=()=>{$('lt').textContent=sel?`${+sel.slice(5,7)}/${+sel.slice(8)} 明細`:'最近明細';
+$('ld').innerHTML=[['tw','台股'],['us','美股']].map(([g,t])=>{const isg=x=>TOP[g].includes(x.code),dy=sel||[...L].reverse().find(isg)?.day,X=L.filter(x=>isg(x)&&x.day==dy).sort((a,b)=>TOP[g].indexOf(a.code)-TOP[g].indexOf(b.code));
+return X.length?`<h3>${t} TOP10．${+dy.slice(5,7)}/${+dy.slice(8)}</h3><div class="fc">${X.map((x,i)=>{const st=x.close==null?['待收盤','']:ok(x)?['命中','hit']:['失誤','miss'];return `<div class="r"><span class="k num">${i+1}</span><div><h3>${x.name}</h3><small class="num"><b class="${cls(x.call)}">${x.call}</b>．前收 ${fmt(x.base)}${x.pred?`．預測 ${fmt(x.pred)}`:''}${x.close==null?'':`．收盤 ${fmt(x.close)}`}</small></div><span class="tag ${st[1]}">${st[0]}</span></div>`}).join('')}</div>`:''}).join('')||'<p>這天沒有 TOP10 的紀錄。</p>'};
 const grid=()=>{const[y,m]=mo0.split('-').map(Number),n=new Date(Date.UTC(y,m,0)).getUTCDate(),z=v=>String(v).padStart(2,'0');$('ct').textContent=`${y} 年 ${m} 月`;let o=['一','二','三','四','五'].map(d=>`<small>${d}</small>`).join(''),first=true;
 for(let d=1;d<=n;d++){const w=new Date(Date.UTC(y,m-1,d)).getUTCDay();if(w==0||w==6)continue;if(first){o+='<span></span>'.repeat(w-1);first=false}const k=`${y}-${z(m)}-${z(d)}`,E=L.filter(x=>x.day==k),C=E.filter(x=>x.close!=null),r=C.length?C.filter(ok).length/C.length:null,s=r==null?'…':r>=2/3?'✔':r<=1/3?'✘':'△';
 o+=E.length?`<button data-day="${k}" aria-pressed="${sel==k}" aria-label="${m} 月 ${d} 日，${r==null?'等收盤':C.filter(ok).length+' 中 '+C.length}"><small>${d}</small><b style="color:${r==null?'var(--dim)':r>=2/3?'var(--blue)':r<=1/3?'#f2a98c':'#f3e7c9'}">${s}</b></button>`:`<i><small>${d}</small></i>`}$('cg').innerHTML=o};

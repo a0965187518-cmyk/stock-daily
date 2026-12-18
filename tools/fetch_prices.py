@@ -6,9 +6,9 @@ PATH = pathlib.Path(__file__).resolve().parents[1] / "web" / "model.json"
 TW, US = ZoneInfo("Asia/Taipei"), ZoneInfo("America/New_York")
 SYMBOL = {"TWII": "%5ETWII", "IXIC": "%5EIXIC", "SOX": "%5ESOX"}
 
-def fetch(code):
+def fetch(code, span="1mo"):
     symbol = SYMBOL.get(code, code + ".TW" if code.isdigit() else code)
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=1mo&interval=1d"
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range={span}&interval=1d"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.load(r)["chart"]["result"][0]
@@ -30,8 +30,12 @@ def closes(code, result, now):
 
 def main():
     model, now = json.loads(PATH.read_text("utf-8")), dt.datetime.now(dt.timezone.utc)
+    top = json.loads((PATH.parent / "data.json").read_text("utf-8")).get("top", {})
+    for code in ["TWII", "IXIC", "SOX", *top.get("tw", []), *top.get("us", [])]:
+        model.setdefault(code, {})            # 新加入的股票先補 6 個月
     for code, history in model.items():
-        new = {d: c for d, c in closes(code, fetch(code), now).items() if d > max(history)}
+        got = closes(code, fetch(code, "1mo" if history else "6mo"), now)
+        new = {d: c for d, c in got.items() if not history or d > max(history)}
         history.update(new)
         print(code, new or "沒有新的收盤價")
     PATH.write_text(json.dumps(model), "utf-8")
