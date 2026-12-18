@@ -69,3 +69,24 @@ jobs:
           path: web
       - id: pages
         uses: actions/deploy-pages@v4
+
+  # LINE 推播：Claude 雲端排程推上「早報」「收盤」提交後通知；任何一步失敗也通知。
+  # 需要在 repo 的 Settings → Secrets 設定 LINE_CHANNEL_TOKEN 與 LINE_USER_ID。
+  notify:
+    needs: [update, deploy]
+    if: >-
+      always() && (
+        needs.update.result == 'failure' || needs.deploy.result == 'failure' ||
+        (github.event_name == 'push' && needs.deploy.result == 'success' &&
+         (startsWith(github.event.head_commit.message, '早報') || startsWith(github.event.head_commit.message, '收盤'))))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 推播到 LINE
+        env:
+          LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
+          LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
+          KIND: ${{ (needs.update.result == 'failure' || needs.deploy.result == 'failure') && 'fail' || (startsWith(github.event.head_commit.message, '早報') && 'am' || 'pm') }}
+        run: python3 -X utf8 tools/notify.py "$KIND" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
