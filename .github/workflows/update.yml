@@ -11,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "now 依時間自動判斷；am 開盤前；pm 收盤後；check 只檢查；publish 只重新發布網頁"
+        description: "now 依時間自動判斷；am 開盤前；pm 收盤後；check 只檢查；publish 只重新發布網頁；line 只推播一則 LINE 測試"
         type: choice
-        options: [now, am, pm, check, publish]
+        options: [now, am, pm, check, publish, line]
         default: now
   push:
     branches: [main]
@@ -30,7 +30,7 @@ concurrency:
 
 jobs:
   update:
-    if: github.event_name != 'push' && inputs.mode != 'publish'
+    if: github.event_name != 'push' && inputs.mode != 'publish' && inputs.mode != 'line'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -76,6 +76,7 @@ jobs:
     needs: [update, deploy]
     if: >-
       always() && (
+        inputs.mode == 'line' ||
         needs.update.result == 'failure' || needs.deploy.result == 'failure' ||
         (github.event_name == 'push' && needs.deploy.result == 'success' &&
          (startsWith(github.event.head_commit.message, '早報') || startsWith(github.event.head_commit.message, '收盤'))))
@@ -88,5 +89,5 @@ jobs:
         env:
           LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
           LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
-          KIND: ${{ (needs.update.result == 'failure' || needs.deploy.result == 'failure') && 'fail' || (startsWith(github.event.head_commit.message, '早報') && 'am' || 'pm') }}
+          KIND: ${{ inputs.mode == 'line' && 'pm' || (needs.update.result == 'failure' || needs.deploy.result == 'failure') && 'fail' || (startsWith(github.event.head_commit.message, '早報') && 'am' || 'pm') }}
         run: python3 -X utf8 tools/notify.py "$KIND" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
