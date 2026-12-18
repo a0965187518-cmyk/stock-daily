@@ -2,7 +2,8 @@
 
 每個台股交易日開盤前讀新聞、預測收盤，收盤後對答案，並記錄自己的持股和配息。
 
-線上版：https://claude.ai/artifact/ABrsWqNK9w1h7x4dP8Bm25
+網頁版（GitHub 自動更新）：https://a0965187518-cmyk.github.io/stock-daily/
+Claude 線上版：https://claude.ai/artifact/ABrsWqNK9w1h7x4dP8Bm25
 
 ## 開始使用
 
@@ -10,8 +11,9 @@
 
 | 檔案 | 用途 |
 |---|---|
-| `1-start.bat` | 點兩下開啟日報，瀏覽器會自動打開 http://127.0.0.1:3200 。使用期間不要關閉視窗 |
-| `2-schedule.bat` | 建立／移除自動更新排程，或現在手動更新一次 |
+| `1-start.bat` | 點兩下開啟日報：先從 GitHub 下載最新資料，再打開 http://127.0.0.1:3200 。使用期間不要關閉視窗 |
+| `2-schedule.bat` | 請雲端現在更新一次、查看雲端執行紀錄、打開網頁版 |
+| `3-publish.bat` | AI 整理完新聞後，把 `web\data.json` 上傳到 GitHub |
 
 也可以用指令：`python start.py`。日報已經開著時再執行，只會再開一次瀏覽器。
 
@@ -23,16 +25,26 @@ Windows 若要更新股價，請先安裝時區資料：
 pip install tzdata
 ```
 
-## 全自動每日更新
+## 雲端自動更新（電腦不用開）
 
-裝一次排程，之後每個交易日自動更新股價、預測和對帳：
+由 GitHub Actions 執行，設定在 `.github/workflows/update.yml`：
+
+- 台北週一到週五 07:30 跑 `auto.py am`、14:40 跑 `auto.py pm`。GitHub 排程常延遲數十分鐘，所以開盤前提早執行。
+- 更新後自動存回 repo，並發布到 GitHub Pages。失敗時 GitHub 會寄信通知。
+- 手動執行：`2-schedule.bat` 選 1，或到 GitHub 的 Actions → 每日更新 → Run workflow。
+- 新聞更新流程：`1-start.bat`（先同步）→ 照 `docs/每日更新流程.md` 請 AI 改 `web\data.json` → `3-publish.bat`。
+- 持股存在各自瀏覽器的 localStorage，不會上傳。網頁版和本機版的持股不互通，要用後台的備份／還原搬。
+
+## 本機排程（不建議和雲端同時使用）
+
+雲端已經自動更新，本機排程會讓兩邊資料衝突，目前已移除。只有不用 GitHub 時才需要：
 
 ```
 powershell -ExecutionPolicy Bypass -File tools\install_schedule.ps1
 ```
 
 - 週一到週五 08:00 跑 `auto.py am`、14:40 跑 `auto.py pm`。電腦當時關機或睡眠，開機後補跑。
-- 台股休市自動跳過；美股休市那天下午自動改成只對答案。
+- 以下雲端和本機都一樣：台股休市自動跳過；美股休市那天下午自動改成只對答案。
 - 股價還沒出來時每 10 分鐘重試，最多 6 次。
 - 每次更新前備份到 `backups/`（保留 30 份），失敗就自動還原。
 - 執行紀錄在 `logs/auto-年-月.log`，休市日表快用完、新聞太舊、新聞 id 對不上時會寫提醒。
@@ -58,6 +70,8 @@ powershell -ExecutionPolicy Bypass -File tools\install_schedule.ps1
 
 ```
 stock-daily/
+├─ 1-start.bat / 2-schedule.bat / 3-publish.bat   開啟、雲端控制、上傳新聞
+├─ .github/workflows/update.yml                  雲端自動更新與網頁發布
 ├─ start.py                  開啟網頁
 ├─ web/
 │  ├─ index.html             整個網頁（畫面與程式）
