@@ -29,9 +29,10 @@ def predict(k,x,incl):
     cap=(lambda p:min(max(p,c*.9),c*1.1)) if k.isdigit() else (lambda p:p)
     h=lst(k)[-20:]
     return dict(code=k,name=D['names'].get(k,k),last=c,pred=tick(k,cap(c*math.exp(f))),lo=tick(k,cap(c*math.exp(f-1.6*s))),hi=tick(k,cap(c*math.exp(f+1.6*s))),dates=[d for d,_ in h],h=[v for _,v in h])
-# 1. settle every open entry whose close is now known; earlier entries are never touched
+# 1. settle every open entry whose close is now known (the latest day may be corrected); earlier entries are never touched
 for l in D['ledger']:
-    if l['close'] is None and l['day'] in M.get(l['code'],{}): l['close']=M[l['code']][l['day']]
+    h=M.get(l['code'],{})
+    if l['day'] in h and (l['close'] is None or l['day']==max(h)): l['close']=h[l['day']]
 for g in('tw','us'):
     for r in D['forecast'][g]['rows']:
         c=M[r['code']].get(D['forecast'][g]['date'])

@@ -1,0 +1,109 @@
+# 準時發 LINE。Claude 雲端排程在發送前約 10 到 45 分鐘推上 clock/<種類>.txt 來叫醒這個流程，
+# 流程更新資料後等到準點才發送。GitHub 自己的排程常晚好幾個小時，只當備援；已發過或過時就不發。
+name: LINE 準時推播
+
+on:
+  push:
+    branches: [main]
+    paths: ["clock/*.txt"]
+  schedule:
+    - cron: "45 23 * * 0-4"   # tw-am
+    - cron: "20 5 * * 1-5"    # tw-close
+    - cron: "45 12 * * 1-5"   # us-am
+    - cron: "50 19 * * 1-5"   # us-close
+  workflow_dispatch:
+    inputs:
+      kind:
+        type: choice
+        options: [test, tw-am, tw-close, us-am, us-close]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: line
+  cancel-in-progress: false
+
+jobs:
+  # 只檢查證交所連線並印出四則訊息，不發送、不存檔
+  test:
+    if: inputs.kind == 'test'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -X utf8 tools/line_job.py test all
+
+  send:
+    if: inputs.kind != 'test'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 判斷要發哪一則
+        env:
+          INPUT: ${{ inputs.kind }}
+          CRON: ${{ github.event.schedule }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          case "$CRON" in
+            "45 23 * * 0-4") k=tw-am ;;
+            "20 5 * * 1-5") k=tw-close ;;
+            "45 12 * * 1-5") k=us-am ;;
+            "50 19 * * 1-5") k=us-close ;;
+            *) k="$INPUT" ;;
+          esac
+          if [ -z "$k" ]; then
+            k=$(git diff --name-only "$BEFORE" "$AFTER" -- 'clock/*.txt' | head -1 | xargs -r basename -s .txt)
+          fi
+          case "$k" in tw-am|tw-close|us-am|us-close) ;; *) echo "看不懂的種類：$k"; exit 1 ;; esac
+          echo "KIND=$k" >> "$GITHUB_ENV"
+      - id: prep
+        name: 更新資料
+        run: python -X utf8 tools/line_job.py prepare "$KIND"
+      - name: 儲存並發布網頁
+        if: steps.prep.outputs.skip == 'false'
+        run: bash tools/save.sh
+      - name: 等到發送時間
+        if: steps.prep.outputs.skip == 'false'
+        run: python -X utf8 tools/line_job.py wait "$KIND"
+      - name: 發送
+        if: steps.prep.outputs.skip == 'false'
+        env:
+          LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
+          LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
+        run: |
+          git pull --rebase origin main || { git rebase --abort; echo "用手上的資料發送"; }
+          python -X utf8 tools/notify.py "$KIND"
+          python -X utf8 tools/line_job.py mark "$KIND"
+      - name: 記錄已發送
+        if: steps.prep.outputs.skip == 'false'
+        run: bash tools/save.sh
+      # Yahoo 的資料約晚 20 分鐘，晚一點再補當天走勢圖並校正收盤價
+      - name: 補今日走勢圖
+        if: steps.prep.outputs.skip == 'false' && endsWith(env.KIND, '-close')
+        continue-on-error: true
+        run: |
+          sleep 1500
+          git pull --rebase origin main
+          if [ "$KIND" = tw-close ]; then m=pm; else m=us; fi
+          python -X utf8 tools/auto.py "$m" --no-retry
+          bash tools/save.sh
+      - name: 失敗通知
+        if: failure()
+        env:
+          LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
+          LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
+        run: python -X utf8 tools/notify.py fail "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

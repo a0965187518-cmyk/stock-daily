@@ -29,7 +29,8 @@ pip install tzdata
 
 由 GitHub Actions 執行，設定在 `.github/workflows/update.yml`：
 
-- 台北週一到週五 07:30 跑 `auto.py am`、14:40 跑 `auto.py pm`。GitHub 排程常延遲數十分鐘，所以開盤前提早執行。
+- 每天四則 LINE：台股 08:30 預測、13:35 對答案；美股開盤前 30 分預測、收盤後 5 分對答案。由 `line.yml` 準點發送，做法見 `docs/雲端排程.md`。
+- GitHub 自己的排程常晚好幾個小時，只當備援。
 - 更新後自動存回 repo，並發布到 GitHub Pages。失敗時 GitHub 會寄信通知。
 - 手動執行：`2-schedule.bat` 選 1，或到 GitHub 的 Actions → 每日更新 → Run workflow。
 - 新聞更新流程：`1-start.bat`（先同步）→ 照 `docs/每日更新流程.md` 請 AI 改 `web\data.json` → `3-publish.bat`。

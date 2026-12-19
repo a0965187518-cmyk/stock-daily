@@ -1,4 +1,4 @@
-# 雲端自動更新：電腦不用開。GitHub 的排程可能延遲數十分鐘，所以開盤前提早到 07:30 執行。
+# 雲端自動更新：電腦不用開。每天的更新主要由 line.yml 執行；GitHub 的排程常晚好幾個小時，這裡的排程只是備援。
 #   台北 07:30（週一到週五）= UTC 前一天 23:30（週日到週四）→ auto.py am
 #   台北 14:40（週一到週五）= UTC 06:40                     → auto.py pm
 # 更新後把 web/ 發布到 GitHub Pages。手動執行：Actions → 每日更新 → Run workflow
@@ -70,16 +70,10 @@ jobs:
       - id: pages
         uses: actions/deploy-pages@v4
 
-  # LINE 推播：Claude 雲端排程推上「早報」「收盤」提交後通知；任何一步失敗也通知。
-  # 需要在 repo 的 Settings → Secrets 設定 LINE_CHANNEL_TOKEN 與 LINE_USER_ID。
+  # 這裡只負責失敗通知與測試；每天四則訊息由 line.yml 準時發送。
   notify:
     needs: [update, deploy]
-    if: >-
-      always() && (
-        inputs.mode == 'line' ||
-        needs.update.result == 'failure' || needs.deploy.result == 'failure' ||
-        (github.event_name == 'push' && needs.deploy.result == 'success' &&
-         (startsWith(github.event.head_commit.message, '早報') || startsWith(github.event.head_commit.message, '收盤'))))
+    if: always() && (inputs.mode == 'line' || needs.update.result == 'failure' || needs.deploy.result == 'failure')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -89,5 +83,5 @@ jobs:
         env:
           LINE_CHANNEL_TOKEN: ${{ secrets.LINE_CHANNEL_TOKEN }}
           LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
-          KIND: ${{ inputs.mode == 'line' && 'pm' || (needs.update.result == 'failure' || needs.deploy.result == 'failure') && 'fail' || (startsWith(github.event.head_commit.message, '早報') && 'am' || 'pm') }}
+          KIND: ${{ inputs.mode == 'line' && 'tw-close' || 'fail' }}
         run: python3 -X utf8 tools/notify.py "$KIND" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

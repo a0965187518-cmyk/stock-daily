@@ -1,4 +1,4 @@
-"""把日報重點推播到 LINE：python tools/notify.py am|pm|fail [網址]
+"""把日報重點推播到 LINE：python tools/notify.py tw-am|tw-close|us-am|us-close|fail [網址]
 需要環境變數 LINE_CHANNEL_TOKEN（Messaging API 的 Channel access token）與 LINE_USER_ID（你的 User ID）。
 沒設定就只印出訊息、不推播。由 GitHub Actions 呼叫，金鑰存在 repo 的 Secrets。"""
 import json, os, pathlib, sys, urllib.request
@@ -22,45 +22,77 @@ def row(F, code, D=None):
     return r
 
 
-def am(D):
-    v, F = D["verdict"], D["forecast"]["tw"]
-    lines = [f"📈 {v['target']} 台股預測：{v['title']}（信心{v['confidence']}）", v["text"], ""]
-    for code in ("TWII", "2330"):
+def forecast_lines(F, codes, D):
+    lines = []
+    for code in codes:
         r = row(F, code, D)
         if r:
-            lines.append(f"{r['name']} 預測 {num(r['pred'])}（{pct(r['last'], r['pred'])}），範圍 {num(r['lo'])}–{num(r['hi'])}")
-    ids = {n["id"]: n for n in D.get("news", [])}
-    top = [ids[i] for i in v.get("basis", []) if i in ids][:3]
-    if top:
-        lines += ["", "重點新聞："] + [f"・{n['direction']} {(n['company'] + '：') if n.get('company') else ''}{n['title']}" for n in top]
-    if v.get("last"):
-        lines += ["", "上次：" + v["last"]]
+            lines.append(f"{r['name']} 預測 {num(r['pred'])}（{pct(r['last'], r['pred'])}），範圍 {num(r['lo'])}–{num(r['hi'])}"
+                         + (f"\n　※ {r['note']}" if r.get("note") else ""))
     return lines
 
 
-def pm(D):
-    v, T, U = D["verdict"], D["forecast"]["tw"], D["forecast"]["us"]
-    lines = [f"🔔 {T.get('target', '').replace('收盤預測', '')} 收盤結果", v.get("last", ""), ""]
-    for code in ("TWII", "2330"):
-        r = row(T, code, D)
+def hit(r):
+    return (r["pred"] >= r["last"]) == (r["close"] >= r["last"])
+
+
+def result_lines(F, codes, D):
+    lines = []
+    for code in codes:
+        r = row(F, code, D)
         if r and r.get("close") is not None:
-            ok = "✅" if (r["pred"] >= r["last"]) == (r["close"] >= r["last"]) else "❌"
-            lines.append(f"{ok} {r['name']} 收 {num(r['close'])}（{pct(r['last'], r['close'])}），預測 {num(r['pred'])}")
-    us = [row(U, c, D) for c in ("IXIC", "NVDA", "TSM")]
-    if any(us):
-        lines += ["", f"今晚美股（{U.get('target', '')}）："]
-        lines += [f"・{r['name']} {pct(r['last'], r['pred'])}" for r in us if r]
+            lines.append(f"{'✅' if hit(r) else '❌'} {r['name']} 收 {num(r['close'])}（{pct(r['last'], r['close'])}），預測 {num(r['pred'])}（{pct(r['last'], r['pred'])}）")
+    done = [r for r in F.get("rows", []) if r["code"] not in ("TWII", "IXIC") and r.get("close") is not None]
+    if done:
+        lines += ["", f"熱門股漲跌方向：{len(done)} 檔對 {sum(map(hit, done))} 檔"]
     return lines
+
+
+def day_of(F):
+    return F.get("target", "").replace("收盤預測", "")
+
+
+def tw_am(D):
+    v, F = D["verdict"], D["forecast"]["tw"]
+    fresh = v.get("date") == F.get("date")     # 早報新聞還沒寫好時，只發數字
+    lines = [f"📈 {day_of(F)} 台股預測" + (f"：{v['title']}（信心{v['confidence']}）" if fresh else "")]
+    lines += ([v["text"]] if fresh else []) + [""] + forecast_lines(F, ("TWII", "2330"), D)
+    if fresh:
+        ids = {n["id"]: n for n in D.get("news", [])}
+        top = [ids[i] for i in v.get("basis", []) if i in ids][:3]
+        if top:
+            lines += ["", "重點新聞："] + [f"・{n['direction']} {(n['company'] + '：') if n.get('company') else ''}{n['title']}" for n in top]
+    return lines
+
+
+def tw_close(D):
+    F = D["forecast"]["tw"]
+    return [f"🔔 {day_of(F)} 台股對答案", ""] + result_lines(F, ("TWII", "2330"), D)
+
+
+def us_am(D):
+    F = D["forecast"]["us"]
+    return [f"🌙 {day_of(F)} 美股預測", ""] + forecast_lines(F, ("IXIC", "NVDA", "TSM"), D)
+
+
+def us_close(D):
+    F = D["forecast"]["us"]
+    if not any(r.get("close") is not None for r in F.get("rows", [])):
+        return ["🔔 美股已收盤", "這天沒有美股預測，沒有對答案。"]
+    return [f"🔔 {day_of(F)} 美股對答案", ""] + result_lines(F, ("IXIC", "NVDA", "TSM"), D)
+
+
+KINDS = {"tw-am": tw_am, "tw-close": tw_close, "us-am": us_am, "us-close": us_close}
 
 
 def main():
-    kind = sys.argv[1] if len(sys.argv) > 1 else "am"
+    kind = sys.argv[1] if len(sys.argv) > 1 else "tw-am"
     if kind == "fail":
         url = sys.argv[2] if len(sys.argv) > 2 else ""
         lines = ["⚠️ 股市日報今天自動更新失敗", "網頁可能還是舊資料。", url]
     else:
         D = json.loads((ROOT / "web" / "data.json").read_text("utf-8"))
-        lines = am(D) if kind == "am" else pm(D)
+        lines = KINDS[kind](D)
         lines += ["", PAGE, "※ 資訊整理，非投資建議"]
     text = "\n".join(lines).strip()[:4900]
     print(text)

@@ -2,6 +2,7 @@
 
     python tools/auto.py am        開盤前（建議 08:00）：預測今天台股
     python tools/auto.py pm        收盤後（建議 14:40）：對答案，預測今晚美股；美股休市自動改用 settle
+    python tools/auto.py us        美股收盤後：對美股的答案
     python tools/auto.py now       依現在時間自動選 am 或 pm
     python tools/auto.py check     只檢查資料狀態，不更新
     加上 --dry-run 只顯示會做什麼；--date YYYY-MM-DD 指定台北日期（測試用）
@@ -42,13 +43,19 @@ def is_trading(day, closed):
 def plan(mode, day, data):
     """回傳 (要執行的 update.py 模式, 原因)；None 代表今天不用跑。"""
     hol = data["holidays"]
+    if mode == "us":
+        return "us", "美股收盤後對答案"
     if not is_trading(day, set(hol["tw"])):
         return None, f"{day} 台股休市，不執行"
     if mode == "am":
+        if data["forecast"]["tw"].get("date") == day.isoformat():
+            return None, f"{day} 台股已經預測過"
         return "am", "開盤前預測台股"
     # 台北下午時，美國還是同一個日期；今晚美股休市就只對答案
     if not is_trading(day, set(hol["us"])):
         return "settle", f"{day} 美股休市，只對答案"
+    if data["forecast"]["us"].get("date") == day.isoformat():
+        return "settle", f"{day} 美股已經預測過，只對答案"
     return "pm", "收盤後對答案並預測美股"
 
 
@@ -114,7 +121,7 @@ def run_update(mode, day):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=("am", "pm", "now", "check"))
+    ap.add_argument("mode", choices=("am", "pm", "us", "now", "check"))
     ap.add_argument("--date", help="台北日期 YYYY-MM-DD，預設今天")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-retry", action="store_true")
