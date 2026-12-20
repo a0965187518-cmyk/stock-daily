@@ -1,18 +1,18 @@
 {
- "asof": "12/18 15:08",
+ "asof": "12/21 07:43",
  "verdict": {
-  "target": "12/18（五）初步",
-  "title": "中性偏多",
+  "target": "12/21（一）",
+  "date": "2026-12-21",
+  "title": "中性",
   "confidence": "中低",
-  "text": "費半盤中再漲約 6.8%，有利台股開高；台灣央行升息半碼也符合預期。不過台股前一天已漲 3.8%，美光清晨公布的財報仍可能翻轉走勢。",
+  "text": "美股連三漲有支撐，但台積電 ADR 小跌、美光重挫可能拖累記憶體股。程式預測加權指數接近平盤。",
   "basis": [
-   "chiprally",
-   "micron",
-   "ingrasys"
+   "usrally",
+   "micronresult",
+   "boj"
   ],
-  "last": "今天開盤前預測中性偏多，加權指數收漲 0.44%，方向正確。",
-  "date": "2026-12-18",
-  "done": true
+  "last": "上次（12/18）預測中性偏多，加權指數收漲 0.44%，方向正確。",
+  "done": false
  },
  "markets": {
   "twTime": "12/18 收盤",
@@ -163,17 +163,17 @@
    },
    {
     "name": "標普 500",
-    "value": "7,162.79",
+    "value": "7,301.33",
     "up": 1,
-    "change": "+2.71%",
-    "time": "12/18 01:13 盤中"
+    "change": "+1.46%",
+    "time": "12/18 收盤"
    },
    {
     "name": "道瓊",
-    "value": "48,805.35",
+    "value": "49,574.63",
     "up": 1,
-    "change": "+1.86%",
-    "time": "12/18 01:13 盤中"
+    "change": "+1.23%",
+    "time": "12/18 收盤"
    },
    {
     "name": "美元指數",
@@ -444,42 +444,178 @@
  },
  "news": [
   {
-   "id": "chiprally",
-   "short": "晶片股大漲",
+   "id": "usrally",
+   "short": "美股連三漲",
    "direction": "利多",
-   "score": 2,
-   "title": "美國晶片股連兩天大漲，輝達盤中漲約一成",
+   "score": 1,
+   "title": "美股連三天上漲，標普 500 一週漲 3.3%",
    "confidence": "中",
    "horizon": "當日到數週",
-   "fact": "12/18 01:13（台北時間）費半盤中漲約 6.8%，輝達漲約 10%。商務部長同日在參議院就晶片出口管制作證。",
+   "fact": "12/18 道瓊漲 1.2%、標普 500 漲 1.5%、那斯達克漲 1.9%，三大指數連三天收高。那斯達克脫離修正區。本站資料顯示費半收盤小漲 0.14%，台積電 ADR 小跌 0.56%。",
    "flow": [
-    "美國晶片股大漲",
-    "台積電 ADR 同步上漲",
-    "台股電子股可能開高"
+    "美股全面收高",
+    "資金風險偏好回升",
+    "台股權值股有支撐"
    ],
-   "why": "過去 3 個月，費半漲跌和台積電隔天走勢有中度連動，所以台股電子股通常會跟著反應。",
-   "priced": "這是盤中數字，收盤前仍會變。媒體多歸因於科技股反彈，沒有查到單一明確原因。",
+   "why": "美股上漲有助外資對亞股的信心；但晶片股漲勢停頓，對台股電子股的推力比前兩天小。",
+   "priced": "費半 12/17 已大漲，台股 12/18 也收漲。週五漲勢主要在非晶片股，台積電 ADR 沒有跟漲。",
    "stocks": [
-    "NVDA",
     "2330",
     "2317",
-    "2454",
     "2308",
-    "2382",
-    "AMD",
+    "NVDA",
     "TSM",
     "0050"
    ],
    "sources": [
     {
-     "name": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html"
+     "name": "La Nación（美聯社數據）",
+     "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12182026-nid18122026/"
     },
     {
-     "name": "CNBC",
-     "url": "https://cnbc.com/2026/12/17/stocks-moving-the-most-today-live-updates.html"
+     "name": "Finviz",
+     "url": "https://finviz.com/news/435352/dow-adds-600-points-as-stocks-secure-weekly-wins"
     }
    ]
+  },
+  {
+   "id": "micronresult",
+   "short": "美光財報",
+   "company": "美光",
+   "direction": "利空",
+   "score": -1,
+   "title": "美光財報創新高，但毛利率展望讓股價重挫",
+   "confidence": "中",
+   "horizon": "當日到數週",
+   "fact": "美光 12/17 公布上季營收 636.1 億美元、每股純益 39.93 美元，下季營收財測約 680 億美元，都高於預期，並加碼 360 億美元庫藏股。但市場在意毛利率持平的展望，12/18 股價盤中一度跌約一成。",
+   "flow": [
+    "美光股價重挫",
+    "記憶體股情緒轉弱",
+    "南亞科、華邦電可能承壓"
+   ],
+   "why": "市場擔心記憶體景氣循環已接近高點，毛利率不再擴張，好財報沒有換來股價上漲。",
+   "priced": "美光財報前已大漲，下跌有獲利了結成分。台股記憶體股 12/18 已先跌，今天可能再反映一次。",
+   "stocks": [
+    "MU",
+    "2408",
+    "2344"
+   ],
+   "sources": [
+    {
+     "name": "GlobeNewswire",
+     "url": "https://www.globenewswire.com/news-release/2026/12/17/3424043/14450/en/micron-technology-inc-reports-record-results-for-the-first-quarter-of-fiscal-2027.html"
+    },
+    {
+     "name": "Motley Fool",
+     "url": "https://www.fool.com/investing/2026/12/18/microns-record-quarter-wasn-t-enough/"
+    },
+    {
+     "name": "StockAnalysis",
+     "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/"
+    }
+   ]
+  },
+  {
+   "id": "boj",
+   "short": "日銀升息",
+   "direction": "不明",
+   "score": 0,
+   "title": "日本央行升息到 1.5%，創 1995 年以來新高",
+   "confidence": "中",
+   "horizon": "數週到數月",
+   "fact": "日銀 12/18 以 7 比 2 決議，把政策利率從 1.25% 升到 1.5%，今年第三次升息，12/21 生效。總裁植田和男沒有說明下次升息時間，日圓仍在 1 美元兌 161 日圓附近。",
+   "flow": [
+    "日本升息",
+    "日圓套利交易可能縮減",
+    "全球資金流向有變數"
+   ],
+   "why": "日本利率上升可能讓借日圓投資海外的資金回流，增加股市波動；但這次升息在預期內，日圓也沒有大幅升值。",
+   "priced": "升息是市場預期，美股當天仍上漲，直接衝擊有限。",
+   "stocks": [
+    "0050",
+    "2330"
+   ],
+   "sources": [
+    {
+     "name": "日本銀行",
+     "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995"
+    },
+    {
+     "name": "MarketPulse",
+     "url": "https://www.marketpulse.com/markets/bank-of-japan-raises-interest-rates-to-their-highest-level-since-1995-yen-still-weak/"
+    }
+   ]
+  },
+  {
+   "id": "pce",
+   "short": "本週看PCE",
+   "direction": "不明",
+   "score": 0,
+   "title": "美國本週公布 PCE 物價與 GDP，聖誕節休市一天",
+   "confidence": "中",
+   "horizon": "本週",
+   "fact": "美國週三（12/23）公布 11 月 PCE 物價、耐久財訂單與第三季 GDP 終值。週四提早收盤，週五（12/25）休市。",
+   "flow": [
+    "通膨數據公布",
+    "影響明年升息次數預期",
+    "科技股評價跟著變動"
+   ],
+   "why": "聯準會已預示明年還會升息，PCE 若高於預期，可能讓升息預期增加，壓抑高本益比的 AI 股。",
+   "priced": "結果還沒公布。假期前成交量通常較少，波動可能放大。",
+   "stocks": [
+    "2330",
+    "NVDA",
+    "0050"
+   ],
+   "sources": [
+    {
+     "name": "Trading Economics",
+     "url": "https://tradingeconomics.com/articles/12182026183700.htm"
+    },
+    {
+     "name": "Kitco／路透",
+     "url": "https://www.kitco.com/news/off-the-wire/2026-12-18/wall-st-week-ahead-inflation-data-headlines-holiday-shortened-week"
+    }
+   ]
+  },
+  {
+   "id": "nvhalt",
+   "short": "輝達停供中國",
+   "direction": "利空",
+   "score": -2,
+   "title": "輝達暫停出貨多款中國版 AI 晶片",
+   "confidence": "中",
+   "horizon": "數週到數月",
+   "fact": "路透引述兩名知情人士報導，停供的是美國規定仍允許出口的晶片。多名美國參議員要求收緊管制，商務部長 12/17 已赴參議院作證。",
+   "flow": [
+    "輝達停供、國會施壓",
+    "中國銷售減少，管制可能更嚴",
+    "AI 供應鏈訂單有變數"
+   ],
+   "why": "這和川普願意放寬的說法方向相反。若國會推動更嚴格的管制，輝達與亞洲供應鏈都可能受影響。",
+   "priced": "輝達 12/15 下跌約 3.6%，之後三天反而上漲，市場較看重反彈。停供的影響還沒有消失。",
+   "stocks": [
+    "NVDA",
+    "2330",
+    "2317",
+    "2382",
+    "0050"
+   ],
+   "sources": [
+    {
+     "name": "CNBC／路透",
+     "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
+    },
+    {
+     "name": "Taipei Times",
+     "url": "https://taipeitimes.com/News/biz/archives/2026/12/16/2003869526"
+    }
+   ],
+   "company": "輝達"
   },
   {
    "id": "hearing",
@@ -496,7 +632,7 @@
     "AI 供應鏈法遵成本增加"
    ],
    "why": "管制變嚴會增加出貨的不確定性；但若只是加上位置驗證、不全面禁售，對正常訂單的影響可能有限。",
-   "priced": "輝達股價當天仍大漲，市場目前沒有把聽證會當成重大利空。",
+   "priced": "輝達 12/17 大漲、12/18 再漲 2.5%，市場目前沒有把聽證會當成重大利空。",
    "stocks": [
     "NVDA",
     "AMD",
@@ -550,21 +686,20 @@
    "short": "晶片出口"
   },
   {
-   "id": "ecb",
-   "short": "歐英央行",
-   "direction": "不明",
-   "score": 0,
-   "title": "歐洲央行升息一碼，英國央行意外不動",
+   "id": "fed",
+   "direction": "利空",
+   "score": -1,
+   "title": "聯準會已升息一碼，並預示明年還會再升",
    "confidence": "中",
-   "horizon": "數週到數月",
-   "fact": "歐洲央行 12/17 把存款利率升到 2.75%，是今年第三次升息。英國央行以 5 比 4 維持 4%，出乎市場預期。",
+   "horizon": "數月",
+   "fact": "12/9 升息一碼，官員預測顯示明年還有兩次。12/15 公布的核心 PPI 高於預期。",
    "flow": [
-    "歐洲升息、英國暫停",
-    "全球資金成本仍偏高",
-    "高本益比股票評價受限"
+    "美國利率走高",
+    "未來獲利折現變低",
+    "AI 高本益比股承壓"
    ],
-   "why": "能源價格讓通膨降得慢，各國利率不容易下來。不過歐洲升息早在預期內，英國不動則略為緩和壓力。",
-   "priced": "歐洲升息是經濟學家的一致預期，當天美股仍上漲，直接衝擊不明顯。",
+   "why": "利率越高，未來獲利折算到今天的價值越低，高本益比的 AI 與科技股壓力最大。",
+   "priced": "升息本身已反映，後續要看通膨數據會不會讓升息次數增加。",
    "stocks": [
     "2330",
     "NVDA",
@@ -572,14 +707,15 @@
    ],
    "sources": [
     {
-     "name": "歐洲央行",
-     "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
+     "name": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-fed-hikes-interest-rates-210421172.html"
     },
     {
-     "name": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html"
+     "name": "TechFlow",
+     "url": "https://www.techflowpost.com/en-US/article/36218/us-stocks-dec-16-core-ppi-hot-dow-drops-786-oracle-jumps-10"
     }
-   ]
+   ],
+   "short": "聯準會升息"
   },
   {
    "id": "cbc",
@@ -612,38 +748,6 @@
     }
    ],
    "short": "台灣央行"
-  },
-  {
-   "id": "fed",
-   "direction": "利空",
-   "score": -1,
-   "title": "聯準會已升息一碼，並預示明年還會再升",
-   "confidence": "中",
-   "horizon": "數月",
-   "fact": "12/9 升息一碼，官員預測顯示明年還有兩次。12/15 公布的核心 PPI 高於預期。",
-   "flow": [
-    "美國利率走高",
-    "未來獲利折現變低",
-    "AI 高本益比股承壓"
-   ],
-   "why": "利率越高，未來獲利折算到今天的價值越低，高本益比的 AI 與科技股壓力最大。",
-   "priced": "升息本身已反映，後續要看通膨數據會不會讓升息次數增加。",
-   "stocks": [
-    "2330",
-    "NVDA",
-    "0050"
-   ],
-   "sources": [
-    {
-     "name": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-fed-hikes-interest-rates-210421172.html"
-    },
-    {
-     "name": "TechFlow",
-     "url": "https://www.techflowpost.com/en-US/article/36218/us-stocks-dec-16-core-ppi-hot-dow-drops-786-oracle-jumps-10"
-    }
-   ],
-   "short": "聯準會升息"
   },
   {
    "id": "ingrasys",
@@ -683,144 +787,6 @@
    ]
   },
   {
-   "id": "micron",
-   "direction": "不明",
-   "score": 0,
-   "title": "清晨 05:30 公布財報",
-   "confidence": "低",
-   "horizon": "當日到數週",
-   "fact": "財報台北時間 12/18 05:30 公布。美光 12/16 收漲 7.87%，當天也宣布與蘋果的 85 億美元合作。",
-   "flow": [
-    "美光財測",
-    "記憶體報價預期改變",
-    "南亞科、華邦電連動"
-   ],
-   "why": "財測會影響市場對記憶體報價的看法，進而牽動南亞科與華邦電。",
-   "priced": "股價已先漲，財報即使不差也可能出現獲利了結。",
-   "stocks": [
-    "2408",
-    "2344",
-    "MU"
-   ],
-   "sources": [
-    {
-     "name": "週行事曆",
-     "url": "https://blog.wistock.ai/taiwan-market-preview/taiwan-stock-week-ahead-2026-12-14/"
-    },
-    {
-     "name": "今周刊",
-     "url": "https://www.businesstoday.com.tw/article/category/183027/post/202612140028/"
-    },
-    {
-     "name": "自由財經",
-     "url": "https://ec.ltn.com.tw/article/breakingnews/5675164"
-    }
-   ],
-   "short": "美光財報",
-   "company": "美光"
-  },
-  {
-   "id": "apple",
-   "company": "美光、蘋果",
-   "short": "蘋果美光合作",
-   "direction": "利多",
-   "score": 2,
-   "title": "蘋果承諾約 85 億美元，採購美光在美國生產的記憶體",
-   "confidence": "中",
-   "horizon": "數月以上",
-   "fact": "美光將在維吉尼亞州生產蘋果自研 5G 數據機用的記憶體，預計 2028 年開始量產。",
-   "flow": [
-    "蘋果長期承諾",
-    "美光訂單能見度提高",
-    "記憶體族群氣氛轉好"
-   ],
-   "why": "長約有助美光營收穩定。對台灣記憶體廠是氣氛加分，不是直接訂單。",
-   "priced": "美光 12/16 已收漲 7.87%，大部分可能已反映。",
-   "stocks": [
-    "MU",
-    "2408",
-    "2344"
-   ],
-   "sources": [
-    {
-     "name": "自由財經",
-     "url": "https://ec.ltn.com.tw/article/breakingnews/5675164"
-    },
-    {
-     "name": "ChainCatcher",
-     "url": "https://chaincatcher.com/zh-tw/article/2313626"
-    }
-   ]
-  },
-  {
-   "id": "nvhalt",
-   "short": "輝達停供中國",
-   "direction": "利空",
-   "score": -2,
-   "title": "輝達暫停出貨多款中國版 AI 晶片",
-   "confidence": "中",
-   "horizon": "數週到數月",
-   "fact": "路透引述兩名知情人士報導，停供的是美國規定仍允許出口的晶片。多名美國參議員要求收緊管制，商務部長 12/17 已赴參議院作證。",
-   "flow": [
-    "輝達停供、國會施壓",
-    "中國銷售減少，管制可能更嚴",
-    "AI 供應鏈訂單有變數"
-   ],
-   "why": "這和川普願意放寬的說法方向相反。若國會推動更嚴格的管制，輝達與亞洲供應鏈都可能受影響。",
-   "priced": "輝達 12/15 下跌約 3.6%，之後兩天反而大漲，市場目前較看重反彈。停供的影響還沒有消失。",
-   "stocks": [
-    "NVDA",
-    "2330",
-    "2317",
-    "2382",
-    "0050"
-   ],
-   "sources": [
-    {
-     "name": "CNBC／路透",
-     "url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html"
-    },
-    {
-     "name": "Taipei Times",
-     "url": "https://taipeitimes.com/News/biz/archives/2026/12/16/2003869526"
-    }
-   ],
-   "company": "輝達"
-  },
-  {
-   "id": "jabil",
-   "company": "捷普 Jabil",
-   "short": "捷普上修財測",
-   "direction": "利多",
-   "score": 1,
-   "title": "AI 伺服器製造商捷普上修全年業績展望",
-   "confidence": "中低",
-   "horizon": "數週",
-   "fact": "消息公布後，捷普 12/16 股價上漲約 21%。",
-   "flow": [
-    "捷普上修展望",
-    "AI 伺服器需求仍強",
-    "台灣代工廠可能跟著受惠"
-   ],
-   "why": "捷普和鴻海、廣達同屬 AI 伺服器供應鏈，它看好需求，代表同業訂單可能也不錯。",
-   "priced": "台股代工廠 12/17 已上漲，但漲幅小於大盤。",
-   "stocks": [
-    "2317",
-    "2382",
-    "2308"
-   ],
-   "sources": [
-    {
-     "name": "TradingKey",
-     "url": "https://tradingkey.com/zh-hant/analysis/stocks/us-stock/262351465-micron-rises-as-apple-8-5-billion-memory-deal-tradingkey"
-    },
-    {
-     "name": "Swingfolio",
-     "url": "https://swingfolio.com/daily/us/2026-12-16/afternoon"
-    }
-   ]
-  },
-  {
    "id": "texas",
    "direction": "不明",
    "score": 0,
@@ -851,39 +817,6 @@
    ],
    "short": "台積電德州廠",
    "company": "台積電"
-  },
-  {
-   "id": "micronresult",
-   "short": "美光財報",
-   "company": "美光",
-   "direction": "利空",
-   "score": -1,
-   "title": "美光財報創新高，但盤後股價下跌",
-   "confidence": "中",
-   "horizon": "當日到數週",
-   "fact": "美光 12/17 美股盤後公布上季營收 636.1 億美元、每股純益 39.93 美元，都高於預期，並預告下一季再創新高。但盤後股價一度跌約 6% 到 8%。",
-   "flow": [
-    "美光盤後下跌",
-    "記憶體股情緒轉弱",
-    "南亞科、華邦電可能承壓"
-   ],
-   "why": "市場關注新產能成本上升與毛利率後續擴張速度，好財報沒有換來股價上漲。",
-   "priced": "美光財報前已大漲，盤後下跌有獲利了結成分。今晚正式交易的走勢仍待觀察。",
-   "stocks": [
-    "MU",
-    "2408",
-    "2344"
-   ],
-   "sources": [
-    {
-     "name": "GlobeNewswire",
-     "url": "https://www.globenewswire.com/news-release/2026/12/17/3424043/14450/en/micron-technology-inc-reports-record-results-for-the-first-quarter-of-fiscal-2027.html"
-    },
-    {
-     "name": "Investing.com",
-     "url": "https://ng.investing.com/news/stock-market-news/earnings-call-transcript-micron-tops-q1-2027-estimates-shares-swing-lower-93CH-2867414"
-    }
-   ]
   }
  ],
  "trump": [
@@ -907,16 +840,16 @@
   }
  ],
  "scenarios": {
-  "up": "費半收盤守住漲幅，美光財報與財測優於預期。",
-  "base": "開高後整理，漲幅比前一天小。",
-  "down": "美股尾盤翻黑，或美光財測不如預期。"
+  "up": "美股漲勢延續到亞洲，外資回補台積電與 AI 伺服器股。",
+  "base": "平盤附近震盪，權值股撐盤、記憶體股偏弱。",
+  "down": "美光跌勢擴散到 AI 股，或日圓與美債殖利率急升引發賣壓。"
  },
  "calendar": [
   {
-   "date": "2026-12-18",
-   "time": "美股盤中",
-   "title": "美股四巫日",
-   "note": "期權同日到期，成交量常放大"
+   "date": "2026-12-23",
+   "time": "",
+   "title": "美國 PCE 物價、第三季 GDP 終值",
+   "note": "影響升息預期"
   },
   {
    "date": "2026-12-25",
@@ -1418,8 +1351,8 @@
   "AVGO": "博通"
  },
  "fx": {
-  "rate": 33.07,
-  "time": "12/17 開盤"
+  "rate": 33.111,
+  "time": "12/18 10:00"
  },
  "quotes": {
   "2330": {
@@ -1770,7 +1703,8 @@
       212,
       216,
       222.5
-     ]
+     ],
+     "note": "預測只看費半連動，沒有計入鴻佰晶片案的影響。"
     },
     {
      "code": "2454",
@@ -2787,11 +2721,11 @@
  "impact": [
   {
    "code": "2330",
-   "score": 2,
-   "direction": "利多",
-   "text": "費半與 ADR 大漲是最直接的助力。輝達停供中國是隱憂，德州設廠則要看長期成本。",
+   "score": 0,
+   "direction": "不明",
+   "text": "美股上漲有支撐，但 ADR 週五小跌、費半漲勢停頓。程式預測接近平盤。",
    "news": [
-    "chiprally",
+    "usrally",
     "nvhalt",
     "texas"
    ]
@@ -2800,125 +2734,123 @@
    "code": "2317",
    "score": -1,
    "direction": "利空",
-   "text": "鴻佰晶片案在收盤後才曝光，開盤可能先受壓；AI 伺服器需求與晶片股反彈可抵銷一部分。",
+   "text": "鴻佰晶片案仍在偵查，法遵疑慮未消；美股走強可抵銷一部分。",
    "news": [
     "ingrasys",
-    "jabil",
-    "chiprally"
+    "hearing",
+    "usrally"
    ]
   },
   {
    "code": "2382",
-   "score": 1,
-   "direction": "利多",
-   "text": "捷普上修展望，反映 AI 伺服器需求仍強；要留意美國加強查核晶片流向。",
+   "score": 0,
+   "direction": "不明",
+   "text": "AI 伺服器需求仍強，但美國加強追查晶片流向，消息面容易反覆。",
    "news": [
-    "jabil",
-    "chiprally",
-    "hearing"
+    "hearing",
+    "nvhalt",
+    "usrally"
    ]
   },
   {
    "code": "2308",
    "score": 1,
    "direction": "利多",
-   "text": "沒有公司本身的新消息，主要跟著 AI 與晶片族群的氣氛走。",
+   "text": "沒有公司本身的新消息，跟著美股與 AI 族群氣氛走。",
    "news": [
-    "chiprally",
-    "jabil"
+    "usrally"
    ]
   },
   {
    "code": "2454",
-   "score": 1,
-   "direction": "利多",
-   "text": "沒有公司本身的新消息。過去和費半連動較低，受惠程度不確定。",
+   "score": 0,
+   "direction": "不明",
+   "text": "沒有公司本身的新消息，和費半連動較低。",
    "news": [
-    "chiprally"
+    "usrally"
    ]
   },
   {
    "code": "2408",
-   "score": 0,
-   "direction": "不明",
-   "text": "方向取決於美光清晨的財報與財測，公布前不宜先下定論。",
+   "score": -1,
+   "direction": "利空",
+   "text": "美光好財報卻重挫，記憶體景氣高點疑慮可能壓抑股價。",
    "news": [
-    "micron",
-    "apple"
+    "micronresult"
    ]
   },
   {
    "code": "2344",
+   "score": -1,
+   "direction": "利空",
+   "text": "和南亞科相同，受美光股價重挫影響。",
+   "news": [
+    "micronresult"
+   ]
+  },
+  {
+   "code": "3711",
    "score": 0,
    "direction": "不明",
-   "text": "和南亞科相同，等美光財報。",
+   "text": "沒有公司本身的新消息，封測需求跟著 AI 晶片走，美光下跌帶來情緒壓力。",
    "news": [
-    "micron",
-    "apple"
+    "usrally",
+    "micronresult"
    ]
   },
   {
    "code": "2881",
-   "score": 1,
-   "direction": "利多",
-   "text": "升息可能擴大放款利差，但幅度只有半碼，影響應該不大。",
-   "news": [
-    "cbc"
-   ]
-  },
-  {
-   "code": "2542",
    "score": 0,
    "direction": "不明",
-   "text": "升息不利、房市鬆綁有利，兩股力量互相抵銷。",
+   "text": "台灣央行升息有利利差，但日美利率變動可能影響投資收益，兩者抵銷。",
    "news": [
-    "cbc"
+    "cbc",
+    "boj"
    ]
   },
   {
    "code": "NVDA",
    "score": 1,
    "direction": "利多",
-   "text": "股價強力反彈，但停供中國與管制調查都還沒結束，消息面容易反覆。",
+   "text": "週五再漲 2.5%，但停供中國與管制調查都還沒結束。",
    "news": [
-    "chiprally",
+    "usrally",
     "hearing",
     "nvhalt",
     "chip"
    ]
   },
   {
-   "code": "AMD",
-   "score": 2,
-   "direction": "利多",
-   "text": "跟著晶片股大漲，目前沒有查到公司本身的利空。",
-   "news": [
-    "chiprally",
-    "hearing"
-   ]
-  },
-  {
    "code": "TSM",
-   "score": 2,
-   "direction": "利多",
-   "text": "和台積電相同，受惠於晶片股反彈。",
+   "score": 0,
+   "direction": "不明",
+   "text": "週五小跌 0.56%，晶片股漲勢停頓。",
    "news": [
-    "chiprally",
+    "usrally",
     "texas"
    ]
   },
   {
    "code": "MU",
+   "score": -2,
+   "direction": "利空",
+   "text": "財報與財測優於預期，但毛利率展望讓股價重挫。",
+   "news": [
+    "micronresult"
+   ]
+  },
+  {
+   "code": "AMD",
    "score": 1,
    "direction": "利多",
-   "text": "蘋果合作加分，但股價已先漲，清晨財報可能讓走勢大幅變動。",
+   "text": "週五小漲，沒有查到公司本身的利空。",
    "news": [
-    "apple",
-    "micron"
+    "usrally",
+    "hearing"
    ]
   }
  ],
- "updated": "2026-12-18T15:08:00+08:00",
+ "updated": "2026-12-21T07:43:02+08:00",
  "div": {
   "2330": [
    [
