@@ -101,6 +101,8 @@ def test():
             break
     else:
         sys.exit("證交所沒有資料")
+    change, q = fetch_prices.night()
+    print("台指期夜盤：", f"{q['DispCName']} {q['CLastPrice']}（結算 {q['CRefPrice']}，{change:+.2%}）" if q else "沒有成交資料")
     for kind, make in notify.KINDS.items():
         print(f"\n===== {kind}", "\n".join(make(D)), sep="\n")
 

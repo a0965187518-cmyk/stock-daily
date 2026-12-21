@@ -1,9 +1,12 @@
 """把缺少的收盤價補進 web/model.json：python tools/fetch_prices.py
 只補已收盤的交易日，不改既有日期。另外把最近一個已收盤交易日的盤中走勢寫進 web/intraday.json。
+data/history.json 保留每檔約 800 個交易日的收盤價，以及台指期夜盤的漲跌（NTX），給預測用，不發布到網頁。
 資料來自 Yahoo Finance，非官方介面，可能變動。"""
-import datetime as dt, json, pathlib, ssl, urllib.request
+import datetime as dt, json, math, pathlib, ssl, urllib.request
 from zoneinfo import ZoneInfo
 PATH = pathlib.Path(__file__).resolve().parents[1] / "web" / "model.json"
+LONG = PATH.parents[1] / "data" / "history.json"
+KEEP = 800
 TW, US = ZoneInfo("Asia/Taipei"), ZoneInfo("America/New_York")
 SYMBOL = {"TWII": "%5ETWII", "IXIC": "%5EIXIC", "SOX": "%5ESOX"}
 
@@ -48,6 +51,52 @@ def twse(codes, now):
         if m.get("d") == today and m.get("t", "") >= end and m.get("z", "-") != "-":
             out[code] = round(float(m["z"]), 4)
     return out
+
+def night():
+    """台指期夜盤：最近月契約的最後成交價相對前一天結算價的漲跌（對數）。夜盤 05:00 收盤，到 15:00 新夜盤開始前都是這個值。"""
+    body = json.dumps({"MarketType": "1", "SymbolType": "F", "KindID": "1", "CID": "TXF", "ExpireMonth": "",
+                       "RowSize": "全部", "PageNo": "", "SortColumn": "", "AscDesc": "A"}).encode()
+    req = urllib.request.Request("https://mis.taifex.com.tw/futures/api/getQuoteList", data=body, headers={
+        "User-Agent": "Mozilla/5.0", "Content-Type": "application/json;charset=UTF-8",
+        "Origin": "https://mis.taifex.com.tw", "Referer": "https://mis.taifex.com.tw/futures/"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        rows = json.load(r)["RtData"]["QuoteList"]
+    for q in rows:                            # 第一筆是現貨，接著依到期月份排序
+        if q["SymbolID"].endswith("-M") and q.get("CLastPrice") and q.get("CRefPrice") and q.get("CTotalVolume"):
+            return math.log(float(q["CLastPrice"]) / float(q["CRefPrice"])), q
+    return None, None
+
+def save_long(model, now):
+    """把收盤價併入 data/history.json；新代號先抓 5 年。早上順便記下剛收盤的夜盤。"""
+    try:
+        long = json.loads(LONG.read_text("utf-8"))
+    except (OSError, ValueError):
+        long = {}
+    for code, history in model.items():
+        if code not in long:
+            try:
+                long[code] = closes(code, fetch(code, "5y"), now)
+            except Exception as e:
+                print(code, "長期資料抓取失敗：", e)
+                long[code] = {}
+        long[code].update(history)
+        long[code] = dict(sorted(long[code].items())[-KEEP:])
+    local = now.astimezone(TW)
+    if local.weekday() < 5 and dt.time(5, 5) <= local.time() < dt.time(14, 50):
+        try:
+            change, q = night()
+            if change is not None:
+                ntx = long.setdefault("NTX", {})
+                ntx[local.date().isoformat()] = round(change, 6)
+                long["NTX"] = dict(sorted(ntx.items())[-KEEP:])
+                print(f"台指期夜盤 {q['DispCName']} {q['CLastPrice']}（前一天結算 {q['CRefPrice']}，{change:+.2%}）")
+            else:
+                print("台指期夜盤沒有成交資料")
+        except Exception as e:
+            print("台指期夜盤抓取失敗：", e)
+    LONG.parent.mkdir(exist_ok=True)
+    LONG.write_text("{\n" + ",\n".join(f"{json.dumps(k)}:{json.dumps(v, separators=(',', ':'))}"
+                                        for k, v in long.items()) + "\n}\n", "utf-8")
 
 def intraday(codes, now):
     """每檔最近一個已收盤交易日的 5 分鐘走勢。只給圖表用，抓不到就保留舊的，不影響預測。"""
@@ -96,6 +145,7 @@ def main():
         except Exception as e:
             print("證交所收盤價抓取失敗：", e)
     PATH.write_text(json.dumps(model), "utf-8")
+    save_long(model, now)
     intraday([*top.get("tw", []), *top.get("us", [])], now)
 
 if __name__ == "__main__":

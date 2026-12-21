@@ -3,7 +3,7 @@
 set -e
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-git add web/data.json web/model.json web/intraday.json
+git add web/data.json web/model.json web/intraday.json data/history.json
 [ -f clock/sent.json ] && git add clock/sent.json
 if git diff --cached --quiet; then echo "沒有變動"; exit 0; fi
 web=$(git diff --cached --name-only -- web)

@@ -1,22 +1,46 @@
-"""用 web/model.json 回測預測方法：python tools/backtest.py"""
+"""用 data/history.json 回測預測方法（最近 250 個交易日，每天只用當時以前的資料）：python tools/backtest.py
+台股比較：不預測、費半（近 90 天）、台指期夜盤（近 500 天）。美股比較：台股當天漲跌（近 90 天、近 750 天）。"""
 import json, math, pathlib
-M = json.loads((pathlib.Path(__file__).resolve().parents[1] / "web" / "model.json").read_text("utf-8"))
-def last(x, limit, include):
-    return max((d for d in M[x] if d < limit or (include and d == limit)), default=None)
-def test(code, driver, include):
-    days, X, Y = sorted(M[code]), [], []
-    for a, b in zip(days, days[1:]):
-        p, q = last(driver, a, include), last(driver, b, include)
-        X.append(math.log(M[driver][q] / M[driver][p]) if p and q else 0)
-        Y.append(math.log(M[code][b] / M[code][a]))
-    n = hit = inside = up = err = flat = 0
-    for i in range(25, len(Y)):
-        beta = sum(x * y for x, y in zip(X[:i], Y[:i])) / sum(x * x for x in X[:i])
-        res = [y - beta * x for x, y in zip(X[:i], Y[:i])][-20:]
-        sd, f = math.sqrt(sum(r * r for r in res) / len(res)), beta * X[i]
-        n += 1; hit += (f > 0) == (Y[i] > 0); up += Y[i] > 0
-        inside += abs(Y[i] - f) < 1.6 * sd; err += abs(Y[i] - f); flat += abs(Y[i])
-    return n, hit, up, inside, err, flat
-for title, codes, driver, include in (("台股（依前一晚費半）", ["TWII", "2330", "2317", "2454", "2308", "2382"], "SOX", False), ("美股（依當天台股）", ["IXIC", "NVDA", "TSM", "MU", "AMD", "TSLA"], "TWII", True)):
-    rows = [test(c, driver, include) for c in codes]; n, hit, up, inside, err, flat = map(sum, zip(*rows))
-    print(f"{title}：{n} 筆，方向對 {hit/n:.0%}，每天猜漲 {up/n:.0%}，在範圍內 {inside/n:.0%}，平均誤差 {err/n:.2%}（猜不漲不跌 {flat/n:.2%}）")
+L = json.loads((pathlib.Path(__file__).resolve().parents[1] / "data" / "history.json").read_text("utf-8"))
+NTX = L["NTX"]
+
+def last(x, limit, incl):
+    return max((d for d in L[x] if d < limit or (incl and d == limit)), default=None)
+
+def pairs(code, driver, incl):
+    out, ds = [], sorted(L[code])
+    for a, b in zip(ds, ds[1:]):
+        if driver == "ntx":
+            x = NTX.get(b)
+        elif driver:
+            p, q = last(driver, a, incl), last(driver, b, incl)
+            x = math.log(L[driver][q] / L[driver][p]) if p and q and p != q else 0
+        else:
+            x = 0
+        if x is not None:
+            out.append((x, math.log(L[code][b] / L[code][a])))
+    return out
+
+def test(code, driver, incl, win, days=250):
+    P, err, hit, inside = pairs(code, driver, incl), [], [], []
+    for t in range(len(P) - days, len(P)):
+        tr = P[max(0, t - win):t]
+        sxx = sum(x * x for x, _ in tr)
+        b = sum(x * y for x, y in tr) / sxx if sxx else 0
+        res = [y - b * x for x, y in tr][-60:]
+        sd = math.sqrt(sum(r * r for r in res) / len(res))
+        x, y = P[t]; f = b * x
+        err.append(abs(math.exp(f) - math.exp(y)))
+        if y: hit.append((f > 0) == (y > 0))
+        inside.append(abs(y - f) <= 1.6 * sd)
+    return [sum(v) / len(v) for v in (err, hit, inside)]
+
+for title, codes, plans in (
+        ("台股", ["TWII", "2330", "2317", "2454", "2308", "2382", "2881", "3711", "2891", "2412", "2882"],
+         (("不預測", None, False, 90), ("費半 近 90 天", "SOX", False, 90), ("台指期夜盤 近 500 天", "ntx", False, 500))),
+        ("美股", ["IXIC", "NVDA", "AAPL", "MSFT", "GOOGL", "AMZN", "META", "AVGO", "TSLA", "TSM", "AMD"],
+         (("不預測", None, True, 90), ("台股 近 90 天", "TWII", True, 90), ("台股 近 750 天", "TWII", True, 750)))):
+    print(f"{title}（{len(codes)} 檔，最近 250 個交易日）")
+    for name, driver, incl, win in plans:
+        e, h, i = [sum(v) / len(v) for v in zip(*(test(c, driver, incl, win) for c in codes))]
+        print(f"  {name}：平均誤差 {e:.2%}　方向對 {h:.0%}　落在範圍內 {i:.0%}")

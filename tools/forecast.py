@@ -2,10 +2,15 @@
 import json,math,sys
 mode,day=sys.argv[1:3]
 M=json.load(open('model.json'));D=json.load(open('data.json'))
+# long history (about 800 trading days) and the Taiwan futures night-session moves (NTX), see tools/fetch_prices.py
+try: L=json.load(open('../data/history.json'))
+except (OSError,ValueError): L={}
+for k in M: L.setdefault(k,{}).update(M[k])
+NTX=L.get('NTX',{})
 TW=['TWII',*D['top']['tw']];US=['IXIC',*D['top']['us']]
 for k in M: M[k]=dict(sorted(M[k].items())[-90:])
 lst=lambda k:list(M[k].items())
-last=lambda k,f:([d for d in sorted(M[k]) if f(d)] or [None])[-1]
+last=lambda k,f:([d for d in sorted(L[k]) if f(d)] or [None])[-1]
 md=lambda d:f'{int(d[5:7])}/{int(d[8:])}'
 wk='一二三四五六日'
 def wd(d):
@@ -19,13 +24,19 @@ def tick(k,p):
 def move(x,a,b,incl):
     # driver move between the last driver close known at date a and the last known at date b
     f=(lambda c:lambda d:d<=c) if incl else (lambda c:lambda d:d<c)
-    p,q=last(x,f(a)),last(x,f(b)); return math.log(M[x][q]/M[x][p]) if p and q else 0
+    p,q=last(x,f(a)),last(x,f(b)); return math.log(L[x][q]/L[x][p]) if p and q else 0
+# Backtest (tools/backtest.py, last 250 days): the night session beats last night's SOX; longer history helps the US a little
+WIN={'ntx':500,'SOX':90,'TWII':750}
 def predict(k,x,incl):
-    ds=sorted(M[k]);X=[];Y=[]
-    for a,b in zip(ds,ds[1:]): X.append(move(x,a,b,incl));Y.append(math.log(M[k][b]/M[k][a]))
+    ds=sorted(L[k]);X=[];Y=[]
+    for a,b in zip(ds,ds[1:]):
+        v=NTX.get(b) if x=='ntx' else move(x,a,b,incl)
+        if v is None: continue
+        X.append(v);Y.append(math.log(L[k][b]/L[k][a]))
+    X,Y=X[-WIN[x]:],Y[-WIN[x]:]
     b=sum(i*j for i,j in zip(X,Y))/sum(i*i for i in X)
-    e=[j-b*i for i,j in zip(X,Y)][-20:];s=math.sqrt(sum(v*v for v in e)/len(e))
-    c=M[k][ds[-1]];f=b*move(x,ds[-1],day,incl)
+    e=[j-b*i for i,j in zip(X,Y)][-60:];s=math.sqrt(sum(v*v for v in e)/len(e))
+    c=M[k][max(M[k])];f=b*(NTX[day] if x=='ntx' else move(x,max(M[k]),day,incl))
     cap=(lambda p:min(max(p,c*.9),c*1.1)) if k.isdigit() else (lambda p:p)
     h=lst(k)[-20:]
     return dict(code=k,name=D['names'].get(k,k),last=c,pred=tick(k,cap(c*math.exp(f))),lo=tick(k,cap(c*math.exp(f-1.6*s))),hi=tick(k,cap(c*math.exp(f+1.6*s))),dates=[d for d,_ in h],h=[v for _,v in h])
@@ -40,13 +51,14 @@ for g in('tw','us'):
 # 2. new forecast: Taiwan in the morning from last night's SOX, US in the afternoon from today's TAIEX
 rows=[]
 if mode!="settle":
-    g,ks,x,incl=('tw',TW,'SOX',False) if mode=='am' else ('us',US,'TWII',True)
+    g,ks,x,incl=('tw',TW,'ntx' if day in NTX else 'SOX',False) if mode=='am' else ('us',US,'TWII',True)
     if any(d>=day for k in ks for d in M[k]): sys.exit(f'{day} already closed for {g}: no forecast written')
     rows=[predict(k,x,incl) for k in ks]
     F=D['forecast'][g];F['date']=day;F['rows']=rows
     F['target']=f'{md(day)}（{wd(day)}）收盤預測'
-    xd=last(x,(lambda d:d<day) if not incl else (lambda d:d<=day))
-    F['method']=(f'依費半 {md(xd)} 收盤的漲跌，換算每檔股票過去約 3 個月的連動程度。' if mode=='am' else f'依台股 {md(xd)} 收盤的漲跌，換算每檔美股過去約 3 個月的連動程度。')
+    if x=='ntx': F['method']=f'依台指期夜盤（{md(day)} 清晨收盤）相對前一天結算價的漲跌 {math.expm1(NTX[day]):+.2%}，換算每檔股票過去約 2 年的連動程度。'
+    elif x=='SOX': F['method']=f'依費半 {md(last(x,lambda d:d<day))} 收盤的漲跌，換算每檔股票過去約 3 個月的連動程度（今天抓不到台指期夜盤，改用費半）。'
+    else: F['method']=f'依台股 {md(last(x,lambda d:d<=day))} 收盤的漲跌，換算每檔美股過去約 3 年的連動程度。'
     for r in rows:
         if any(l['day']==day and l['code']==r['code'] for l in D['ledger']): continue
         v=[b for _,b in lst(r['code'])[-2:]]

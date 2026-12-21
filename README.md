@@ -78,7 +78,8 @@ stock-daily/
 │  ├─ index.html             整個網頁（畫面與程式）
 │  ├─ data.json              新聞、預測、對帳、行事曆、配息
 │  ├─ intraday.json          今日盤中走勢，圖表用
-│  └─ model.json             歷史收盤價，預測用
+│  └─ model.json             近 90 天收盤價，網頁畫圖用
+├─ data/history.json         約 3 年收盤價與台指期夜盤，預測用（不發布）
 ├─ tools/
 │  ├─ auto.py                全自動更新（排程呼叫）
 │  ├─ install_schedule.ps1   建立／移除 Windows 排程
