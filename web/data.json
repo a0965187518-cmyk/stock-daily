@@ -1,18 +1,18 @@
 {
- "asof": "12/23 13:40",
+ "asof": "12/24 07:42",
  "verdict": {
-  "target": "12/23（三）",
-  "date": "2026-12-23",
-  "title": "中性偏空",
+  "target": "12/24（四）",
+  "date": "2026-12-24",
+  "title": "中性偏多",
   "confidence": "中",
-  "text": "美國晶片管制法案送交川普，費半重挫 4.57%、台積電 ADR 跌 3.06%。台股前一天已先跌 2.16%，程式依夜盤預測加權指數小跌約 0.8%。",
+  "text": "美中貿易休戰延長半年，川普對晶片管制法案態度保留，輝達反彈、台指期夜盤漲 2.14%。程式預測加權指數漲約 1.9%；但台積電 ADR 只漲 0.8%，法案 1/1 前未定案，漲幅可能收斂。",
   "basis": [
-   "chiplaw",
-   "usclose",
-   "twdrop"
+   "truce",
+   "usrebound",
+   "night"
   ],
-  "last": "今天開盤前預測中性偏空，加權指數收跌 3.61%，方向正確；但跌幅遠大於預測的約 0.8%。",
-  "done": true
+  "last": "昨天預測中性偏空，加權指數收跌 3.61%，方向正確；但跌幅遠大於預測的約 0.8%。",
+  "done": false
  },
  "markets": {
   "twTime": "12/23 收盤",
@@ -163,17 +163,17 @@
    },
    {
     "name": "標普 500",
-    "value": "7,318.07",
-    "up": -1,
-    "change": "-0.42%",
-    "time": "12/22 收盤"
+    "value": "7,378.44",
+    "up": 1,
+    "change": "+0.82%",
+    "time": "12/23 收盤"
    },
    {
     "name": "道瓊",
-    "value": "49,781.23",
-    "up": -1,
-    "change": "-0.04%",
-    "time": "12/22 收盤"
+    "value": "50,106.46",
+    "up": 1,
+    "change": "+0.65%",
+    "time": "12/23 收盤"
    },
    {
     "name": "美元指數",
@@ -444,361 +444,334 @@
  },
  "news": [
   {
-   "id": "chiplaw",
-   "short": "管制法案過關",
-   "direction": "利空",
-   "score": -2,
-   "title": "晶片出口管制法案通過國會，送交川普",
-   "confidence": "中",
-   "horizon": "數週到數月",
-   "fact": "美國參議院 12/20 一致通過晶片出口管制法案，眾議院 12/21 以 331 票對 0 票通過，送交川普簽署。內容包括出口晶片需有位置驗證、加重罰則，並把晶片分成「限制」與「管控」兩級，輝達 Blackwell 屬於限制級。白宮未回應川普是否簽署；中國外交部先前表示將採取堅決措施。",
+   "id": "truce",
+   "short": "美中休戰延長",
+   "direction": "利多",
+   "score": 2,
+   "title": "美中貿易休戰延長 6 個月，到 2027 年 7 月 10 日",
+   "confidence": "高",
+   "horizon": "數月",
+   "fact": "川普政府 12/23 宣布，美中同意把貿易休戰延長 6 個月，到 2027/7/10。休戰維持較低關稅，並放寬部分出口限制，包括中國稀土。財長貝森特與貿易代表葛里爾表示，延長可避免不必要的經濟干擾。",
    "flow": [
-    "管制可能正式入法",
-    "輝達、超微對中營收受限",
-    "AI 供應鏈情緒轉弱"
+    "關稅不再升高",
+    "貿易戰疑慮降低",
+    "出口與科技股情緒回穩"
    ],
-   "why": "立法比行政命令更難放寬，台灣 AI 供應鏈的中國相關訂單長期受壓。",
-   "priced": "美股 12/22 晶片股已大跌，台股 12/22 也先跌；川普是否簽署與中國反制是下一步。",
+   "why": "上週川習會後確定延長，降低管制法案引發全面貿易戰的機率。",
+   "priced": "美股 12/23 尾盤上漲，夜盤已大漲；中國對管制法案的反應仍是變數。",
+   "stocks": [
+    "2330",
+    "2317",
+    "NVDA",
+    "TSM"
+   ],
+   "sources": [
+    {
+     "name": "CBS News",
+     "url": "https://cbsnews.com/news/trump-u-s-china-trade-truce-6-month-extension"
+    },
+    {
+     "name": "BNN Bloomberg（美聯社）",
+     "url": "https://www.bnnbloomberg.ca/business/international/2026/12/23/trump-administration-says-the-us-and-china-have-agreed-to-extend-their-trade-truce-for-6-months/"
+    },
+    {
+     "name": "南華早報",
+     "url": "https://www.scmp.com/news/china/diplomacy/article/3379178/us-china-extend-busan-trade-truce-6-months-days-after-trump-xi-meeting"
+    }
+   ]
+  },
+  {
+   "id": "veto",
+   "short": "川普考慮否決",
+   "direction": "利多",
+   "score": 1,
+   "title": "川普對晶片管制法案態度保留，不排除否決",
+   "confidence": "中",
+   "horizon": "到 1/1",
+   "fact": "川普 12/23 表示正在仔細研究法案，認為可能引發貿易戰，並稱只需限制輝達 Blackwell 與未來高階晶片。媒體報導他考慮否決。若 1/1 前不簽也不否決，法案自動生效。參眾兩院都是一致通過，國會有票數推翻否決。",
+   "flow": [
+    "法案可能被擋",
+    "管制範圍或縮小",
+    "晶片股短線止跌"
+   ],
+   "why": "市場原本擔心管制入法，總統表態保留讓最壞情境機率下降。",
+   "priced": "輝達 12/23 反彈 4.36%，已反映一部分；國會可能推翻否決，結果仍不確定。",
    "stocks": [
     "NVDA",
     "AMD",
     "TSM",
     "2330",
-    "2454",
-    "2382"
+    "2454"
    ],
    "sources": [
     {
-     "name": "NBC News",
-     "url": "https://www.nbcnews.com/business/economy/house-passes-ai-chip-export-limits-trump-nvidia-rcna615847"
+     "name": "U.S. News（路透）",
+     "url": "https://www.usnews.com/news/politics/articles/2026-12-23/explainer-after-nvidia-scandal-trump-must-sign-veto-or-ignore-ai-chip-export-restrictions"
     },
     {
-     "name": "ABC News",
-     "url": "https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252"
+     "name": "Denver Gazette",
+     "url": "https://www.denvergazette.com/2026/12/23/trump-signals-veto-on-chip-export-controls-warns-of-trade-war/"
     },
     {
-     "name": "Business Standard",
-     "url": "https://www.business-standard.com/world-news/us-congress-passes-bill-to-tighten-chip-exports-in-wake-of-nvidia-scandal-126122200199_1.html"
+     "name": "Daily Caller",
+     "url": "https://dailycaller.com/2026/12/23/trump-noncommittal-signing-ai-chip-export-bill-passed-unanimously-congress/"
     }
    ]
   },
   {
-   "id": "usclose",
-   "short": "費半重挫",
-   "direction": "利空",
-   "score": -2,
-   "title": "晶片股大跌，美股結束四連漲",
+   "id": "usrebound",
+   "short": "晶片股反彈",
+   "direction": "利多",
+   "score": 2,
+   "title": "輝達領漲，道瓊站上 5 萬點",
    "confidence": "高",
    "horizon": "當日",
-   "fact": "12/22 標普 500 跌 0.42% 收 7,318.07，道瓊小跌 18.60 點，那斯達克跌 1.1%。輝達跌 4.60%、超微跌 5.80%、博通跌 2.71%，費半跌 4.57%，台積電 ADR 跌 3.06%。標普 500 多數成分股仍上漲。",
+   "fact": "12/23 道瓊漲 0.65% 收 50,106.46，標普 500 漲 0.82% 收 7,378.44，那斯達克漲 1.14%。輝達漲 4.36%、博通漲 2.75%、超微漲 2.52%，費半漲 1.75%。台積電 ADR 只漲 0.80%。",
    "flow": [
-    "管制法案衝擊晶片股",
-    "費半單日重挫",
-    "台股電子股開盤承壓"
+    "休戰延長加上川普表態",
+    "晶片股止跌回升",
+    "台股電子股有望反彈"
    ],
-   "why": "跌勢集中在半導體，正是台股權重最大的族群。",
-   "priced": "台股 12/22 已先跌 853 點，夜盤再跌約 0.86%，部分已反映。",
+   "why": "前一天的跌勢集中在半導體，反彈也由半導體帶動。",
+   "priced": "夜盤已反映大部分；台積電 ADR 漲幅偏小，台積電反彈力道可能較弱。",
    "stocks": [
     "NVDA",
-    "AMD",
     "AVGO",
+    "AMD",
     "TSM",
     "2330"
    ],
    "sources": [
     {
-     "name": "BNN Bloomberg（美聯社）",
-     "url": "https://www.bnnbloomberg.ca/business/international/2026/12/22/tech-stocks-fall-and-help-break-wall-streets-4-day-winning-streak/"
+     "name": "TMGM",
+     "url": "https://www.tmgm.com/eng/analysis/market-news/article/nasdaq-outruns-the-rest-of-wall-street-as-nvidia-bounces-back-202612232158"
     },
     {
-     "name": "Beaumont Enterprise",
-     "url": "https://www.beaumontenterprise.com/business/article/how-major-us-stock-indexes-fared-tuesday-22594040.php"
+     "name": "JBizNews",
+     "url": "https://jbiznews.com/dow-closes-above-50000-as-chip-stocks-rebound/"
     },
     {
-     "name": "Economies.com",
-     "url": "https://economies.com/stocks/news/wall-street-ends-lower-as-chip-stocks-slide-and-inflation-concerns-mount-51310"
+     "name": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sinks-sp-500-and-nasdaq-drift-higher-as-nvidia-stock-rebounds-144013819.html"
     }
    ]
   },
   {
-   "id": "twdrop",
-   "short": "台股跌853點",
-   "direction": "利空",
-   "score": -1,
-   "title": "台股重挫 853 點，失守 3 萬 9 與月線",
+   "id": "night",
+   "short": "夜盤漲798點",
+   "direction": "利多",
+   "score": 1,
+   "title": "台指期夜盤大漲 798 點，收 38,162 點",
    "confidence": "高",
-   "horizon": "當日到數天",
-   "fact": "12/22 加權指數跌 2.16% 收 38,667.49 點。台積電跌 50 元收 2,145 元，台達電跌 4.5%。媒體報導外資轉賣超逾 150 億元。",
+   "horizon": "當日",
+   "fact": "台指期夜盤 12/24 清晨收 38,162 點，漲 798 點、漲幅 2.14%。台積電期貨夜盤漲 55 元。",
    "flow": [
-    "管制法案加上獲利了結",
-    "權值電子股賣壓",
-    "指數跌破月線"
+    "美股反彈",
+    "夜盤先漲",
+    "現貨可望開高"
    ],
-   "why": "前一天大漲千點後，逼近 4 萬點的套牢賣壓與獲利了結同時出現。",
-   "priced": "已反映在 12/22 收盤；今天看外資是否續賣。",
+   "why": "夜盤是台股開盤方向最直接的參考。",
+   "priced": "程式預測已依夜盤換算，開高後要看能否守住。",
    "stocks": [
     "2330",
-    "2308",
-    "2454",
     "0050"
    ],
    "sources": [
     {
-     "name": "ETtoday",
-     "url": "https://finance.ettoday.net/news/3292871"
+     "name": "民視新聞",
+     "url": "https://www.ftvnews.com.tw/news/detail/2026C24W0069"
     },
     {
-     "name": "東森財經",
-     "url": "https://fnc.ebc.net.tw/fncnews/headline/225191"
-    },
-    {
-     "name": "壹蘋新聞網",
-     "url": "https://news.nextapple.com/finance/20261222/87EB9486236441FC3FE2D29034314E7C"
+     "name": "鏡週刊（三立）",
+     "url": "https://www.mirrormedia.mg/external/setn_1960773"
     }
    ]
   },
   {
-   "id": "twd",
-   "short": "台幣貶破33.1",
+   "id": "twcrash",
+   "short": "台股跌1396點",
    "direction": "利空",
    "score": -1,
-   "title": "新台幣貶 8.8 分，收 33.12 元",
+   "title": "台股重挫 1,396 點，外資卻買超 103.9 億元",
    "confidence": "高",
-   "horizon": "數天",
-   "fact": "12/22 新台幣兌美元收 33.12 元，貶 8.8 分，成交 14.57 億美元。午後外資匯出擴大，盤中最低 33.159 元。美元指數仍在 21 個月高點附近。",
+   "horizon": "當日到數天",
+   "fact": "12/23 加權指數跌 3.61% 收 37,271.13 點，台積電收 2,065 元。外資買超 103.9 億元，集中在金控股；但賣超台積電 3,434 張，連 2 賣。投信賣超 77.19 億元、自營商賣超 58.75 億元。",
    "flow": [
-    "外資賣股匯出",
-    "台幣走貶",
-    "資金面偏緊"
+    "管制法案加上年底結帳",
+    "內資與 ETF 賣壓",
+    "指數跌破 10 日線"
    ],
-   "why": "台幣走貶通常代表外資資金流出，對權值股不利。",
-   "priced": "已反映在 12/22 匯市；今天看外資動向。",
+   "why": "分析師指出賣壓主要來自投信與自營商，與年底結帳、ETF 換股有關。",
+   "priced": "已反映在 12/23 收盤；今天看內資賣壓是否減輕。",
    "stocks": [
     "2330",
     "2881",
+    "2891",
     "0050"
    ],
    "sources": [
     {
      "name": "中央社",
-     "url": "https://www.cna.com.tw/news/afe/202612220179.aspx"
+     "url": "https://www.cna.com.tw/news/afe/202612230265.aspx"
     },
     {
-     "name": "工商時報",
-     "url": "https://www.ctee.com.tw/news/20261223700084-439901"
-    }
-   ]
-  },
-  {
-   "id": "oil",
-   "short": "油價漲逾3%",
-   "direction": "利空",
-   "score": -1,
-   "title": "葉門青年運動再攻沙烏地設施，布蘭特油價漲逾 3%",
-   "confidence": "中",
-   "horizon": "數天到數週",
-   "fact": "12/22 布蘭特原油漲約 3.5%，收約 94 美元，是 12/3 以來新高。起因是葉門青年運動（胡塞）再度攻擊沙烏地能源設施，中東航運風險升高。",
-   "flow": [
-    "中東攻擊升溫",
-    "油價走高",
-    "通膨與升息壓力增加"
-   ],
-   "why": "油價高會推升通膨，讓聯準會更難停止升息。",
-   "priced": "油價高檔已一段時間，再創新高才會擴大壓力。",
-   "stocks": [
-    "0050"
-   ],
-   "sources": [
-    {
-     "name": "CNBC",
-     "url": "https://cnbc.com/2026/12/22/oil-price-today-wti-brent-hormuz.html"
+     "name": "聯合新聞網",
+     "url": "https://udn.com/news/story/7251/9958367"
     },
     {
-     "name": "Market Index",
-     "url": "https://marketindex.com.au/news/asx-200-live-today-wednesday-23rd-december"
-    }
-   ]
-  },
-  {
-   "id": "yield",
-   "short": "美債殖利率5%",
-   "direction": "利空",
-   "score": -1,
-   "title": "美債十年期殖利率持穩 5%，美元強勢",
-   "confidence": "中",
-   "horizon": "數週",
-   "fact": "12/22 美國十年期公債殖利率約 5.007%，變動不大。美元指數小跌至約 106.1，仍在 21 個月高點附近。市場等待 PCE 物價數據。",
-   "flow": [
-    "利率與美元高檔",
-    "股票評價受壓",
-    "資金偏向美元資產"
-   ],
-   "why": "殖利率和美元同時偏高，外資對新興市場股市較保守。",
-   "priced": "5% 附近已一段時間，再往上突破才是新壓力。",
-   "stocks": [
-    "2330",
-    "NVDA",
-    "2881"
-   ],
-   "sources": [
-    {
-     "name": "Fidelity（路透）",
-     "url": "https://www.fidelity.com/news/article/international/202612221339RTRSNEWSCOMBINED_L1N47X0L2_1"
-    },
-    {
-     "name": "Market Index",
-     "url": "https://marketindex.com.au/news/asx-200-live-today-wednesday-23rd-december"
+     "name": "NOWnews",
+     "url": "https://www.nownews.com/news/6903167"
     }
    ]
   },
   {
    "id": "pce",
-   "short": "今晚PCE",
-   "direction": "不明",
-   "score": 0,
-   "title": "美國今晚公布 PCE 物價與 GDP，聖誕節休市",
-   "confidence": "中",
-   "horizon": "本週",
-   "fact": "11 月 PCE 與第三季 GDP 終值在台北時間 12/23 21:30 公布。市場預估整體 PCE 年增 3.7%，核心 3.3%。美股 12/24 提早收盤，12/25 休市。",
+   "short": "核心PCE偏高",
+   "direction": "利空",
+   "score": -1,
+   "title": "美國核心 PCE 升到三年高點，1 月升息預期升溫",
+   "confidence": "中低",
+   "horizon": "數週",
+   "fact": "媒體報導，11 月整體 PCE 年增約 3.8%，略高於預估 3.7%；核心 PCE 多數報導為 3.4%，是三年高點（另有來源寫 3.2%）。第三季 GDP 終值年增 4.3%，與前次相同。報導指出市場預期聯準會 1 月升息的機率約 85%。",
    "flow": [
-    "通膨數據公布",
-    "影響升息預期",
-    "牽動科技股"
+    "通膨仍偏高",
+    "1 月升息機率升高",
+    "科技股評價受壓"
    ],
-   "why": "這是聯準會 1 月會議前最後一份 PCE，高於預期會強化升息預期。",
-   "priced": "結果未公布，市場觀望。",
+   "why": "成長強、通膨黏，聯準會很難停止升息。",
+   "priced": "數據接近預期，美股當天仍上漲，短線影響有限。",
    "stocks": [
     "0050",
-    "NVDA"
+    "NVDA",
+    "2881"
+   ],
+   "sources": [
+    {
+     "name": "Startup Fortune",
+     "url": "https://startupfortune.com/core-pce-inflation-hits-34-in-november-a-three-year-high-and-january-hike-odds-climb/"
+    },
+    {
+     "name": "Finwire",
+     "url": "https://finwire.io/news/forex-news/us-core-pce-nov-2026-rose-to-34-yy-q3-gdp-holds-at-43"
+    }
+   ]
+  },
+  {
+   "id": "oil",
+   "short": "油價回落",
+   "direction": "利多",
+   "score": 1,
+   "title": "川普稱暫不攻擊伊朗，油價回落",
+   "confidence": "中",
+   "horizon": "數天",
+   "fact": "川普 12/23 表示暫無對伊朗進一步軍事行動的計畫，加上美國原油庫存增加，油價盤中跌逾 2%。前一天布蘭特原油收 93.90 美元。中東能源設施與航運仍有攻擊事件。",
+   "flow": [
+    "軍事升級疑慮降低",
+    "油價回落",
+    "通膨壓力稍減"
+   ],
+   "why": "油價回落可減輕通膨與升息壓力。",
+   "priced": "油價仍在 90 美元以上高檔，中東風險未解除。",
+   "stocks": [
+    "0050"
+   ],
+   "sources": [
+    {
+     "name": "EnergyNow",
+     "url": "https://energynow.com/2026/12/oil-prices-fall-more-than-2-as-trump-eases-iran-attack-concerns-and-u-s-crude-inventories-rise/"
+    },
+    {
+     "name": "Grafa",
+     "url": "https://grafa.com/en/news/united-states/oil-prices-fall-trump-iran-strikes-brent-wti"
+    }
+   ]
+  },
+  {
+   "id": "chiplaw",
+   "short": "管制法案待決",
+   "direction": "利空",
+   "score": -1,
+   "title": "晶片出口管制法案 1/1 前定案，中國警告反制",
+   "confidence": "中",
+   "horizon": "數週到數月",
+   "fact": "國會通過的晶片出口管制法案，限制最先進晶片賣給中國、俄羅斯等國至少 18 個月，並要求晶片追蹤、提高民事罰款。川普 12/21 收到法案。北京已警告可能反制。法案起因是調查發現輝達晶片涉嫌流入中國；輝達未立即回應。",
+   "flow": [
+    "管制可能入法",
+    "中國可能反制",
+    "AI 供應鏈不確定性延續"
+   ],
+   "why": "即使川普否決，國會仍可能推翻，風險要到 1 月才明朗。",
+   "priced": "台股 12/22、12/23 已大跌反映；定案前會反覆影響晶片股。",
+   "stocks": [
+    "NVDA",
+    "AMD",
+    "TSM",
+    "2330",
+    "2454",
+    "2382"
+   ],
+   "sources": [
+    {
+     "name": "TheWrap",
+     "url": "https://www.thewrap.com/industry-news/tech/g-congress-ai-chip-restrictions-nvidia-scandal-trump/"
+    },
+    {
+     "name": "WUSF（NPR）",
+     "url": "https://www.wusf.org/2026-12-21/congress-just-made-it-harder-to-sell-nvidia-chips-to-china-heres-whats-in-the-bill"
+    }
+   ]
+  },
+  {
+   "id": "twd",
+   "short": "台幣午後翻升",
+   "direction": "利多",
+   "score": 1,
+   "title": "外資買超逾百億，新台幣午後由貶翻升",
+   "confidence": "中",
+   "horizon": "數天",
+   "fact": "媒體報導，12/23 台股重挫，但外資反手買超逾百億元，新台幣午後由貶轉升。前一天新台幣收 33.12 元。",
+   "flow": [
+    "外資回補",
+    "台幣止貶",
+    "資金面轉穩"
+   ],
+   "why": "台幣止貶代表外資沒有大舉匯出。",
+   "priced": "已反映在 12/23 匯市。",
+   "stocks": [
+    "2881",
+    "2891",
+    "0050"
+   ],
+   "sources": [
+    {
+     "name": "Yahoo 新聞",
+     "url": "https://tw.news.yahoo.com/%E8%82%A1%E5%8C%AF%E5%88%86%E6%AD%A7-%E5%A4%96%E8%B3%87%E5%8F%8D%E6%89%8B%E8%B2%B7%E8%B6%85%E9%80%BE%E7%99%BE%E5%84%84%E5%85%83-%E6%96%B0%E5%8F%B0%E5%B9%A3%E5%8D%88%E5%BE%8C%E8%B2%B6%E7%BF%BB%E5%8D%87-105853086.html"
+    }
+   ]
+  },
+  {
+   "id": "holiday",
+   "short": "聖誕休市",
+   "direction": "不明",
+   "score": 0,
+   "title": "美股今天提早收盤，12/25 台股、美股休市",
+   "confidence": "高",
+   "horizon": "本週",
+   "fact": "美股 12/24 提早收盤，台北時間 12/25 02:00 收；12/25 台股與美股都休市。",
+   "flow": [
+    "假期前量縮",
+    "資金觀望",
+    "波動可能放大"
+   ],
+   "why": "成交量低時，消息面容易造成較大波動。",
+   "priced": "已知行程。",
+   "stocks": [
+    "0050"
    ],
    "sources": [
     {
      "name": "Plus500",
      "url": "https://us.plus500.com/en/newsandmarketinsights/21-dec-week-ahead-pce-inflation-gdp-yields"
-    },
-    {
-     "name": "We Are Savers",
-     "url": "https://wearesavers.com/world/us/2026/12/20/pce-inflation-q3-gdp-december-2026"
-    }
-   ]
-  },
-  {
-   "id": "mtk",
-   "short": "野村降聯發科",
-   "company": "聯發科",
-   "direction": "利空",
-   "score": -1,
-   "title": "媒體報導：野村下修聯發科 TPU 出貨預估與目標價",
-   "confidence": "中低",
-   "horizon": "數天",
-   "fact": "媒體報導，野村大幅下修聯發科 2028 年 TPU 出貨量預估，目標價由 5,800 元調降到 5,000 元。聯發科 12/22 收跌 100 元至 3,730 元。公司未對外資報告表示意見。",
-   "flow": [
-    "外資下修預估",
-    "ASIC 成長預期降溫",
-    "股價承壓"
-   ],
-   "why": "TPU 是聯發科新成長動能，預估下修會影響評價。",
-   "priced": "12/22 已下跌 2.61%，部分反映。",
-   "stocks": [
-    "2454"
-   ],
-   "sources": [
-    {
-     "name": "中時新聞網",
-     "url": "https://chinatimes.com/realtimenews/20261222001363-260410"
-    }
-   ]
-  },
-  {
-   "id": "jpm",
-   "short": "小摩挺台積",
-   "company": "台積電",
-   "direction": "利多",
-   "score": 1,
-   "title": "摩根大通維持台積電目標價 3,300 元",
-   "confidence": "中",
-   "horizon": "數週",
-   "fact": "媒體報導，摩根大通看好 CoWoS 先進封裝需求，維持台積電目標價 3,300 元。台積電 12/22 收 2,145 元。",
-   "flow": [
-    "AI 先進封裝需求強",
-    "外資維持看好",
-    "長線支撐股價"
-   ],
-   "why": "外資對基本面看法未變，短線下跌主要來自政策與資金面。",
-   "priced": "屬既有看法，短線影響有限。",
-   "stocks": [
-    "2330",
-    "3711"
-   ],
-   "sources": [
-    {
-     "name": "聯合新聞網",
-     "url": "https://udn.com/news/story/123006/9954950"
-    }
-   ]
-  },
-  {
-   "id": "coal",
-   "short": "煤炭課關稅",
-   "direction": "不明",
-   "score": 0,
-   "title": "川普對煉鋼用無煙煤課 100% 關稅",
-   "confidence": "中",
-   "horizon": "數月",
-   "fact": "川普 12/21 宣布對進口無煙煤課 100% 關稅。歐盟、日本、南韓、台灣等合計稅率上限 15%，英國 10%。美國 2025 年進口量約 21.5 萬公噸，金額約 4,300 萬美元。",
-   "flow": [
-    "新增產品關稅",
-    "台灣適用較低上限",
-    "對台影響小"
-   ],
-   "why": "金額很小，但顯示川普仍在擴大個別產品關稅。",
-   "priced": "市場幾乎沒有反應。",
-   "stocks": [],
-   "sources": [
-    {
-     "name": "The Hill",
-     "url": "https://thehill.com/policy/energy-environment/6296842-trump-announces-anthracite-coal-tariffs/"
-    },
-    {
-     "name": "KARK",
-     "url": "https://kark.com/news/trump-imposes-100-percent-tariff-on-coal-used-in-steelmaking"
-    }
-   ]
-  },
-  {
-   "id": "ingrasys",
-   "company": "鴻海（子公司鴻佰）",
-   "short": "鴻佰晶片案",
-   "direction": "利空",
-   "score": -2,
-   "title": "廠內輝達晶片失竊，員工涉嫌偷運到中國",
-   "confidence": "中",
-   "horizon": "當日到數週",
-   "fact": "媒體報導，鴻佰湖口廠近百片輝達晶片失竊，疑似銷往香港與中國，11 人羈押禁見。鴻海回應，發現異常後已主動報案、解僱涉案人員，營運正常。案件仍在偵查。",
-   "flow": [
-    "晶片疑遭偷運",
-    "客戶與美方可能加強查核",
-    "AI 伺服器出貨與信任受考驗"
-   ],
-   "why": "金額對鴻海規模不大，市場較在意的是法遵風險，尤其美國正在追查輝達晶片流向。",
-   "priced": "鴻海 12/21 收漲 2.47%，市場暫時沒有擴大反應。案件仍在偵查。",
-   "stocks": [
-    "2317",
-    "NVDA",
-    "2382"
-   ],
-   "sources": [
-    {
-     "name": "中央社",
-     "url": "https://www.cna.com.tw/news/afe/202612170280.aspx"
-    },
-    {
-     "name": "公視",
-     "url": "https://news.pts.org.tw/article/840523"
-    },
-    {
-     "name": "上報／PChome",
-     "url": "https://news.pchome.com.tw/finance/upmedia/20261217/index-79751738027416236003.html"
     }
    ]
   }
@@ -824,17 +797,11 @@
   }
  ],
  "scenarios": {
-  "up": "外資回補電子權值股，台積電守住 2,100 元，指數收復 3 萬 9。",
-  "base": "開低後在 3 萬 8 附近整理，電子股弱、傳產與金融股撐盤。",
-  "down": "川普表態簽署管制法案或中國宣布反制，外資擴大賣超，指數跌破 3 萬 8。"
+  "up": "外資續買、台積電站回 2,150 元，指數收復 3 萬 8 並守住。",
+  "base": "開高後震盪，指數在 3 萬 7 千 5 到 3 萬 8 千 2 之間，假期前量縮。",
+  "down": "川普表態簽署管制法案或中國宣布反制，開高走低，指數回到 3 萬 7 千 3 以下。"
  },
  "calendar": [
-  {
-   "date": "2026-12-23",
-   "time": "21:30",
-   "title": "美國 PCE 物價、第三季 GDP 終值",
-   "note": "影響升息預期"
-  },
   {
    "date": "2026-12-25",
    "time": "02:00",
@@ -852,6 +819,12 @@
    "time": "",
    "title": "台股、美股休市",
    "note": "元旦"
+  },
+  {
+   "date": "2027-01-01",
+   "time": "",
+   "title": "晶片管制法案決定期限",
+   "note": "川普簽署、否決，或不動作自動生效"
   },
   {
    "date": "2027-01-08",
@@ -3565,134 +3538,132 @@
  "impact": [
   {
    "code": "2330",
-   "score": -2,
-   "direction": "利空",
-   "text": "ADR 跌 3.06%，管制法案衝擊晶片股；小摩仍維持目標價 3,300 元。",
+   "score": 1,
+   "direction": "利多",
+   "text": "夜盤期貨漲 55 元；但 ADR 只漲 0.8%，外資連 2 賣。",
    "news": [
-    "usclose",
-    "chiplaw",
-    "jpm"
+    "night",
+    "usrebound",
+    "twcrash"
    ]
   },
   {
    "code": "2317",
-   "score": -1,
-   "direction": "利空",
-   "text": "費半重挫拖累 AI 伺服器股；鴻佰晶片案仍在偵查。",
+   "score": 1,
+   "direction": "利多",
+   "text": "休戰延長、晶片股反彈，AI 伺服器股可望回穩。",
    "news": [
-    "usclose",
-    "ingrasys"
+    "truce",
+    "usrebound"
    ]
   },
   {
    "code": "2454",
-   "score": -2,
-   "direction": "利空",
-   "text": "管制法案加上野村下修 TPU 預估，12/22 已跌 2.61%。",
+   "score": 1,
+   "direction": "利多",
+   "text": "12/23 跌 5.9% 後，川普對管制法案保留，有反彈空間。",
    "news": [
-    "chiplaw",
-    "mtk"
+    "veto",
+    "usrebound"
    ]
   },
   {
    "code": "2308",
-   "score": -1,
-   "direction": "利空",
-   "text": "12/22 已跌 4.5%，跟隨 AI 族群走弱。",
+   "score": 1,
+   "direction": "利多",
+   "text": "12/23 跌 6.6%，跟隨 AI 族群反彈。",
    "news": [
-    "usclose",
-    "twdrop"
+    "usrebound",
+    "night"
    ]
   },
   {
    "code": "2382",
-   "score": -1,
-   "direction": "利空",
-   "text": "晶片管制影響 AI 伺服器需求預期。",
+   "score": 1,
+   "direction": "利多",
+   "text": "休戰延長、晶片股反彈；管制法案仍待決。",
    "news": [
-    "chiplaw",
-    "usclose"
+    "truce",
+    "chiplaw"
    ]
   },
   {
    "code": "3711",
-   "score": -1,
-   "direction": "利空",
-   "text": "費半大跌，封測股同步承壓。",
+   "score": 1,
+   "direction": "利多",
+   "text": "費半反彈 1.75%，封測股同步受惠。",
    "news": [
-    "usclose",
-    "jpm"
+    "usrebound"
    ]
   },
   {
    "code": "2881",
-   "score": 0,
-   "direction": "不明",
-   "text": "台幣走貶有利匯兌，但美債殖利率高、股市弱影響投資收益。",
+   "score": 1,
+   "direction": "利多",
+   "text": "外資 12/23 買超集中在金控股。",
    "news": [
-    "twd",
-    "yield"
+    "twcrash",
+    "twd"
+   ]
+  },
+  {
+   "code": "2891",
+   "score": 1,
+   "direction": "利多",
+   "text": "中信金為外資 12/23 買超前三名。",
+   "news": [
+    "twcrash"
    ]
   },
   {
    "code": "2412",
    "score": 0,
    "direction": "不明",
-   "text": "沒有新消息；電子股弱時常有資金轉向防禦股。",
+   "text": "沒有新消息；電子股反彈時資金可能流出防禦股。",
    "news": [
-    "twdrop"
+    "night"
    ]
   },
   {
    "code": "NVDA",
-   "score": -2,
-   "direction": "利空",
-   "text": "12/22 跌 4.60%，管制法案限制對中銷售。",
+   "score": 2,
+   "direction": "利多",
+   "text": "12/23 漲 4.36%，川普對管制法案態度保留。",
    "news": [
-    "chiplaw",
-    "usclose"
+    "veto",
+    "usrebound"
    ]
   },
   {
    "code": "TSM",
-   "score": -2,
-   "direction": "利空",
-   "text": "12/22 跌 3.06%，晶片股全面走弱。",
+   "score": 1,
+   "direction": "利多",
+   "text": "12/23 只漲 0.80%，弱於其他晶片股。",
    "news": [
-    "usclose",
-    "chiplaw"
+    "usrebound"
    ]
   },
   {
    "code": "AMD",
-   "score": -2,
-   "direction": "利空",
-   "text": "12/22 跌 5.80%，對中出口受限。",
+   "score": 1,
+   "direction": "利多",
+   "text": "12/23 漲 2.52%，管制法案疑慮暫緩。",
    "news": [
-    "chiplaw",
-    "usclose"
+    "veto",
+    "usrebound"
    ]
   },
   {
    "code": "AVGO",
-   "score": -1,
-   "direction": "利空",
-   "text": "12/22 跌 2.71%，跟隨晶片股回落。",
+   "score": 1,
+   "direction": "利多",
+   "text": "12/23 漲 2.75%，跟隨晶片股回升。",
    "news": [
-    "usclose"
-   ]
-  },
-  {
-   "code": "MSFT",
-   "score": 0,
-   "direction": "不明",
-   "text": "12/22 小漲 0.03%，管制法案對軟體股影響較小。",
-   "news": [
-    "usclose"
+    "usrebound"
    ]
   }
  ],
- "updated": "2026-12-23T13:40:31+08:00",
+ "updated": "2026-12-24T07:42:56+08:00",
  "div": {
   "2330": [
    [
