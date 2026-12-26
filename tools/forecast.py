@@ -44,6 +44,26 @@ def predict(k,x,incl):
 for l in D['ledger']:
     h=M.get(l['code'],{})
     if l['day'] in h and (l['close'] is None or l['day']==max(h)): l['close']=h[l['day']]
+# 1b. say why a wrong direction was wrong (numbers only; tools/cause.py adds the news part as "cause"). Never touches the forecast itself
+def why_wrong(l):
+    up=l['call']=='偏多';r=l['close']/l['base']-1
+    if r and (r>0)==up: return None
+    say=lambda v:f"{'漲' if v>0 else '跌'} {abs(v):.2%}" if v else '平盤'
+    if not r: return '平盤：收盤和前一天一樣'
+    g='TWII' if l['code']=='TWII' or l['code'][0].isdigit() else 'IXIC';f=l['pred']/l['base']-1 if l.get('pred') else None
+    small=f'幅度太小：只預測{say(f)}，方向本來就不明顯' if f is not None and abs(f)<.003 else None
+    if small: return small
+    if l['code']==g: return '指標走反：'+(f'預測{say(f)}' if f is not None else f"預測{l['call']}")+f'，實際{say(r)}'
+    ds=[d for d in sorted(L[g]) if d<=l['day']]
+    if len(ds)<2 or ds[-1]!=l['day']: return ''   # index close not in yet: try again next run
+    m=L[g][ds[-1]]/L[g][ds[-2]]-1;n=D['names'].get(g,g)
+    if m and (m>0)!=up: return f'大盤走反：{n}{say(m)}，這檔{say(r)}'
+    return f'個股走勢不同：{n}{say(m)}，這檔{say(r)}'
+for l in D['ledger']:
+    if l['close'] is None or ('miss' in l and l['day']!=max(M.get(l['code'],{'':0}))): continue
+    t=why_wrong(l)
+    if t: l['miss']=t
+    elif t is None: l.pop('miss',None);l.pop('cause',None)
 for g in('tw','us'):
     for r in D['forecast'][g]['rows']:
         c=M[r['code']].get(D['forecast'][g]['date'])

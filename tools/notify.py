@@ -33,7 +33,8 @@ def forecast_lines(F, codes, D):
 
 
 def hit(r):
-    return (r["pred"] >= r["last"]) == (r["close"] >= r["last"])
+    # 和後台同一套規則：收平盤不算對
+    return r["close"] > r["last"] if r["pred"] >= r["last"] else r["close"] < r["last"]
 
 
 def result_lines(F, codes, D):

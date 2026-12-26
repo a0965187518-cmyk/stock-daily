@@ -205,11 +205,12 @@ summary.b{cursor:pointer;min-height:44px;display:flex;align-items:center;font-we
 #cg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}#cg small{text-align:center}
 #cg button,#cg i{font-style:normal;display:grid;justify-items:center;align-content:center;min-height:58px;padding:4px;border-radius:12px;background:var(--bg);line-height:1.25}#cg i{color:#77747c;background:none}#cg button b{font-size:21px}#cg [aria-pressed=true]{outline:2px solid var(--blue)}
 .cmp{display:grid;gap:10px}.cmp div{display:grid;grid-template-columns:104px 1fr 48px;gap:10px;align-items:center;font-size:15px}.cmp u{display:block;height:14px;border-radius:5px;background:var(--lift);overflow:hidden}.cmp u i{display:block;height:14px}.cmp b{text-align:right}
-#ld>h3{margin:14px 0 8px}#ld .fc .r{grid-template-columns:28px 1fr auto}#ld .tag.hit{background:var(--blue);color:#10182a}#ld .tag.miss{background:#f2a98c;color:#2a1a14}
+#ld>h3{margin:14px 0 8px}#ld .mw{margin:4px 0 0;font-size:14px;line-height:1.5;color:#f2a98c}#mk .r{display:flex;justify-content:space-between;gap:12px;padding:10px 0}#mk .r+.r{border-top:1px solid var(--lift)}#ld .fc .r{grid-template-columns:28px 1fr auto}#ld .tag.hit{background:var(--blue);color:#10182a}#ld .tag.miss{background:#f2a98c;color:#2a1a14}
 </style>
 <div class="stat"><div class="card"><b id="s1"></b><small>方向命中率</small></div><div class="card"><b id="s2"></b><small>收盤在範圍內</small></div><div class="card"><b id="s3"></b><small>已累積天數</small></div></div>
 <div class="card"><div class="row between"><button id="cp" aria-label="上個月">‹</button><b id="ct"></b><button id="cn" aria-label="下個月">›</button></div><div id="cg"></div>
 <p class="s" style="margin-top:10px">✔ 當天三分之二以上方向對．△ 介於中間．✘ 三分之一以下．… 等收盤。點日期看明細。</p></div>
+<h2>錯誤原因</h2><div class="card" id="mk"></div>
 <h2 id="lt">明細</h2><div id="ld"></div>
 <h2>怎麼算對</h2>
 <p>偏多：收盤高於基準價。偏空：收盤低於基準價。預測在開盤前寫下，之後不修改，錯的也會留著。同一天的股票常一起漲跌，所以要看累積天數；至少約 60 天，成績才比較可信。</p>
@@ -350,10 +351,12 @@ else if(d.back&&gone){A.h.splice(gone[0],0,gone[1]);gone=null;$('amsg').textCont
 $('stt').innerHTML='資料更新 '+D.asof;$('an1').innerHTML=$('an2').innerHTML=D.auto;
 const dir=(c,x)=>c=='偏多'?x.close>x.base:x.close<x.base,ok=x=>dir(x.call,x),done=L.filter(x=>x.close!=null),rate=f=>done.length?Math.round(done.filter(f).length/done.length*100):null,pt=n=>n==null?'尚無':n+'%',rg=done.filter(x=>x.lo);
 $('s1').textContent=pt(rate(ok));$('s2').textContent=rg.length?Math.round(rg.filter(x=>x.close>=x.lo&&x.close<=x.hi).length/rg.length*100)+'%':'尚無';const nd=new Set(done.map(x=>x.day)).size;$('s3').textContent=nd;
+const MK={};for(const x of L)if(x.miss){const k=x.miss.split('：')[0];MK[k]=(MK[k]||0)+1}
+$('mk').innerHTML=Object.entries(MK).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div class="r"><span>${k}</span><b class="num">${n} 次</b></div>`).join('')||'<p>還沒有猜錯的紀錄。</p>';
 let mo0=L.length?L.at(-1).day.slice(0,7):iso(part('Asia/Taipei')).slice(0,7),sel=null;
 const led=()=>{$('lt').textContent=sel?`${+sel.slice(5,7)}/${+sel.slice(8)} 明細`:'最近明細';
-$('ld').innerHTML=[['tw','台股'],['us','美股']].map(([g,t])=>{const isg=x=>TOP[g].includes(x.code),dy=sel||[...L].reverse().find(isg)?.day,X=L.filter(x=>isg(x)&&x.day==dy).sort((a,b)=>TOP[g].indexOf(a.code)-TOP[g].indexOf(b.code));
-return X.length?`<h3>${t} TOP10．${+dy.slice(5,7)}/${+dy.slice(8)}</h3><div class="fc">${X.map((x,i)=>{const st=x.close==null?['待收盤','']:ok(x)?['命中','hit']:['失誤','miss'];return `<div class="r"><span class="k num">${i+1}</span><div><h3>${x.name}</h3><small class="num"><b class="${cls(x.call)}">${x.call}</b>．前收 ${fmt(x.base)}${x.pred?`．預測 ${fmt(x.pred)}`:''}${x.close==null?'':`．收盤 ${fmt(x.close)}`}</small></div><span class="tag ${st[1]}">${st[0]}</span></div>`}).join('')}</div>`:''}).join('')||'<p>這天沒有 TOP10 的紀錄。</p>'};
+$('ld').innerHTML=[['tw','台股'],['us','美股']].map(([g,t])=>{const ix=g=='tw'?'TWII':'IXIC',isg=x=>x.code==ix||TOP[g].includes(x.code),dy=sel||[...L].reverse().find(isg)?.day,X=L.filter(x=>isg(x)&&x.day==dy).sort((a,b)=>TOP[g].indexOf(a.code)-TOP[g].indexOf(b.code));
+return X.length?`<h3>${t}大盤與 TOP10．${+dy.slice(5,7)}/${+dy.slice(8)}</h3><div class="fc">${X.map((x,i)=>{const st=x.close==null?['待收盤','']:ok(x)?['命中','hit']:['失誤','miss'];return `<div class="r"><span class="k num">${x.code==ix?'':TOP[g].indexOf(x.code)+1}</span><div><h3>${x.name}</h3><small class="num"><b class="${cls(x.call)}">${x.call}</b>．前收 ${fmt(x.base)}${x.pred?`．預測 ${fmt(x.pred)}`:''}${x.close==null?'':`．收盤 ${fmt(x.close)}`}</small>${x.miss?`<p class="mw">${x.miss}${x.cause?`<br>新聞：${x.cause}`:''}</p>`:''}</div><span class="tag ${st[1]}">${st[0]}</span></div>`}).join('')}</div>`:''}).join('')||'<p>這天沒有紀錄。</p>'};
 const grid=()=>{const[y,m]=mo0.split('-').map(Number),n=new Date(Date.UTC(y,m,0)).getUTCDate(),z=v=>String(v).padStart(2,'0');$('ct').textContent=`${y} 年 ${m} 月`;let o=['一','二','三','四','五'].map(d=>`<small>${d}</small>`).join(''),first=true;
 for(let d=1;d<=n;d++){const w=new Date(Date.UTC(y,m-1,d)).getUTCDay();if(w==0||w==6)continue;if(first){o+='<span></span>'.repeat(w-1);first=false}const k=`${y}-${z(m)}-${z(d)}`,E=L.filter(x=>x.day==k),C=E.filter(x=>x.close!=null),r=C.length?C.filter(ok).length/C.length:null,s=r==null?'…':r>=2/3?'✔':r<=1/3?'✘':'△';
 o+=E.length?`<button data-day="${k}" aria-pressed="${sel==k}" aria-label="${m} 月 ${d} 日，${r==null?'等收盤':C.filter(ok).length+' 中 '+C.length}"><small>${d}</small><b style="color:${r==null?'var(--dim)':r>=2/3?'var(--blue)':r<=1/3?'#f2a98c':'#f3e7c9'}">${s}</b></button>`:`<i><small>${d}</small></i>`}$('cg').innerHTML=o};

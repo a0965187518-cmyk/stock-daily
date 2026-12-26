@@ -86,6 +86,7 @@ stock-daily/
 │  ├─ update.py              一次完成抓股價和預測
 │  ├─ fetch_prices.py        抓收盤價
 │  ├─ forecast.py            預測與對帳
+│  ├─ cause.py               補錯誤原因（只寫猜錯的股票）
 │  └─ backtest.py            回測
 ├─ logs/                     自動更新紀錄（執行後產生）
 ├─ backups/                  更新前的資料備份（執行後產生）
