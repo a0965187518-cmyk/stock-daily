@@ -1,18 +1,18 @@
 {
- "asof": "12/30 13:41",
+ "asof": "12/31 07:55",
  "verdict": {
-  "target": "12/30（三）",
-  "date": "2026-12-30",
+  "target": "12/31（四）",
+  "date": "2026-12-31",
   "title": "中性偏空",
   "confidence": "中",
-  "text": "夜盤跌 370 點，費半跌 1.94%、台積電 ADR 跌 1.56%。程式預測加權指數跌約 0.8%；外資連 4 買、台幣走升，跌幅可能有限。",
+  "text": "夜盤跌 720 點，聯準會紀要偏鷹、美股連三跌。程式預測加權指數跌約 1.6%；封關日有作帳力道，跌幅可能縮小。",
   "basis": [
-   "night2",
-   "usclose2",
-   "gemini"
+   "night3",
+   "fedmin",
+   "usclose3"
   ],
-  "last": "今天開盤前預測中性偏空，加權指數收漲 0.78%，方向錯誤。最可能原因是台積電盤中由跌轉漲 35 元，帶動指數翻紅。",
-  "done": true
+  "last": "昨天預測中性偏空，加權指數收漲 0.78%，方向錯誤。台積電尾盤拉抬 35 元，貢獻約九成漲點。",
+  "done": false
  },
  "markets": {
   "twTime": "12/30 收盤",
@@ -163,17 +163,17 @@
    },
    {
     "name": "標普 500",
-    "value": "7,393.40",
+    "value": "7,331.44",
     "up": -1,
-    "change": "-0.34%",
-    "time": "12/29 收盤"
+    "change": "-0.84%",
+    "time": "12/30 收盤"
    },
    {
     "name": "道瓊",
-    "value": "50,455.94",
+    "value": "49,962.51",
     "up": -1,
-    "change": "-0.05%",
-    "time": "12/29 收盤"
+    "change": "-0.98%",
+    "time": "12/30 收盤"
    },
    {
     "name": "美元指數",
@@ -444,21 +444,21 @@
  },
  "news": [
   {
-   "id": "night2",
-   "short": "夜盤跌370點",
+   "id": "night3",
+   "short": "夜盤跌720點",
    "direction": "利空",
    "score": -2,
-   "title": "台指期夜盤由漲翻跌，收 38,709 點跌 370 點",
+   "title": "台指期夜盤跌 720 點，收 38,470 點",
    "confidence": "高",
    "horizon": "今天",
-   "fact": "台指期夜盤一度漲到 39,303 點，隨美股轉弱翻黑，終場收 38,709 點，跌 370 點。台積電期貨盤後跌 19 點。",
+   "fact": "1 月台指期夜盤最高 39,358 點、最低 38,215 點，終場跌 720 點，跌幅 1.84%。",
    "flow": [
-    "美股科技股走弱",
-    "夜盤翻黑",
+    "美股科技股殺尾盤",
+    "夜盤大跌",
     "台股可能開低"
    ],
-   "why": "夜盤是台股開盤最直接的參考。",
-   "priced": "昨天台股已大漲 904 點，有回吐空間。",
+   "why": "夜盤是今天開盤最直接的參考。",
+   "priced": "昨天現貨已漲 301 點，夜盤跌幅含回吐。",
    "stocks": [
     "2330",
     "2317",
@@ -466,100 +466,63 @@
    ],
    "sources": [
     {
-     "name": "ETtoday 財經",
-     "url": "https://finance.ettoday.net/news/3296831"
+     "name": "壹蘋新聞網",
+     "url": "https://news.nextapple.com/finance/20261231/F0F5ACFC27FE779FF4321BC3D33BA2B8"
     },
     {
-     "name": "民視新聞",
-     "url": "https://ftvnews.com.tw/news/detail/2026C30W0071"
+     "name": "Yahoo 新聞",
+     "url": "https://tw.news.yahoo.com/%E7%9B%A4%E5%89%8D-%E8%81%AF%E6%BA%96%E6%9C%83%E6%94%BE%E9%B7%B9%E7%BE%8E%E8%82%A1%E9%80%A33%E9%BB%91-%E5%8F%B0%E6%8C%87%E5%A4%9C%E7%9B%A4%E7%8B%82%E7%80%89720%E9%BB%9E-%E5%8F%B0%E8%82%A1%E6%BC%B2%E5%8B%A2%E6%81%90%E4%B8%AD%E6%96%B7-222400229.html"
     }
    ]
   },
   {
-   "id": "usclose2",
-   "short": "美股連2黑",
+   "id": "usclose3",
+   "short": "美股連三跌",
    "direction": "利空",
    "score": -2,
-   "title": "美股連兩天收黑，費半跌 1.94%",
+   "title": "美股連三跌，道瓊跌 493 點、費半跌 1.49%",
    "confidence": "高",
    "horizon": "今天",
-   "fact": "12/29 道瓊跌 0.05% 收 50,455.94，標普 500 跌 0.34% 收 7,393.40，那斯達克跌 0.61% 收 24,936.33。費半跌 1.94%，美光跌 4.54%，台積電 ADR 跌 1.56% 收 342.59 美元。",
+   "fact": "12/30 道瓊跌 0.98% 收 49,962.51 點，標普 500 跌 0.84%，那斯達克跌 0.83%。標普 500 12 月轉為下跌。",
    "flow": [
-    "AI 疑慮與殖利率上升",
-    "科技與晶片股賣壓",
+    "科技股走弱",
+    "主要指數連三黑",
     "台股電子股承壓"
    ],
-   "why": "費半與台積電 ADR 下跌，直接影響台股權值股。",
-   "priced": "夜盤已部分反映；年底量縮，波動可能放大。",
+   "why": "美股走勢影響台股開盤情緒。",
+   "priced": "夜盤已反映大部分。",
    "stocks": [
-    "TSM",
     "NVDA",
     "AVGO",
-    "AMD",
-    "MU",
-    "2330",
-    "3711"
+    "TSM"
    ],
    "sources": [
     {
-     "name": "自由財經",
-     "url": "https://ec.ltn.com.tw/article/breakingnews/5687420"
+     "name": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
     },
     {
-     "name": "WTOP（美聯社）",
-     "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-tuesday-12-29-2026/"
+     "name": "Investing.com",
+     "url": "https://www.investing.com/news/stock-market-news/us-stocks-lower-at-close-of-trade-dow-jones-industrial-average-down-098-5107985"
     }
    ]
   },
   {
-   "id": "gemini",
-   "company": "Google",
-   "short": "Gemini程式碼遭竊",
+   "id": "fedmin",
+   "short": "Fed紀要偏鷹",
    "direction": "利空",
-   "score": -1,
-   "title": "Google 揭露兩款 Gemini 模型程式碼遭駭客竊取",
+   "score": -2,
+   "title": "聯準會紀要：幾乎所有官員支持明年續升息",
    "confidence": "高",
-   "horizon": "數天",
-   "fact": "Alphabet 向美國證管會申報，攻擊者 12/24、12/25 利用員工憑證進入雲端測試環境，複製兩款 Gemini 4 模型的程式碼。Google 表示已封鎖存取、正與執法單位合作，沒有發現模型遭竄改或用戶資料外洩。Alphabet 股價 12/29 跌 1.59%。",
+   "horizon": "1 個月",
+   "fact": "12 月會議紀要顯示，幾乎所有官員認為明年應逐步升息；部分官員不排除單次升逾 1 碼。期貨顯示 1 月升 1 碼機率約 85%。",
    "flow": [
-    "AI 龍頭傳資安事件",
-    "市場擔心 AI 資安與監管",
-    "科技股評價承壓"
-   ],
-   "why": "報導指這是領先 AI 公司首次公開的程式碼遭竊。",
-   "priced": "外洩範圍仍不清楚，後續揭露可能再影響股價。",
-   "stocks": [
-    "GOOGL",
-    "MSFT",
-    "META"
-   ],
-   "sources": [
-    {
-     "name": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html"
-    },
-    {
-     "name": "NBC News",
-     "url": "https://www.nbcnews.com/tech/tech-news/google-says-hacker-stole-code-two-gemini-ai-models-data-breach-rcna616960"
-    }
-   ]
-  },
-  {
-   "id": "yield",
-   "short": "美債殖利率破5.1%",
-   "direction": "利空",
-   "score": -1,
-   "title": "10 年期美債殖利率升到 5.105%，美元維持強勢",
-   "confidence": "中",
-   "horizon": "數週",
-   "fact": "10 年期美債殖利率 12/29 升到 5.105%，為 12/4 以來最高；30 年期約 5.48%。美元指數在 106.4 附近，接近 21 個月高點。市場預期聯準會 1 月升息。",
-   "flow": [
+    "紀要偏鷹",
     "升息預期升溫",
-    "長債殖利率走高",
-    "科技股評價承壓"
+    "高估值科技股承壓"
    ],
-   "why": "利率與美元走高，不利資金流入新興市場與成長股。",
-   "priced": "大致已反映；1/8 非農與 1/13 CPI 是下一個變數。",
+   "why": "升息壓抑股市評價，也推升美元。",
+   "priced": "市場原本已預期 1 月升息，紀要再加強預期。",
    "stocks": [
     "NVDA",
     "2330",
@@ -567,103 +530,158 @@
    ],
    "sources": [
     {
-     "name": "自由財經",
-     "url": "https://ec.ltn.com.tw/article/breakingnews/5687420"
+     "name": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
     },
     {
-     "name": "FXStreet",
-     "url": "https://www.fxstreet.com/news/gold-struggles-near-3-600-amid-strong-us-dollar-rising-yields-202612291106"
+     "name": "Particle",
+     "url": "https://particle.news/story/federal-reserve-minutes-signal-more-rate-hikes-and-push-markets-lower"
     }
    ]
   },
   {
-   "id": "twclose2",
-   "short": "台股漲904點",
-   "direction": "利多",
-   "score": 1,
-   "title": "台股大漲 904 點收 38,774 點，外資買超 224 億元",
-   "confidence": "高",
-   "horizon": "數天",
-   "fact": "12/29 加權指數漲 904.10 點、2.39%，收 38,774.44 點。外資買超 224.44 億元，連 4 買；三大法人合計買超約 378 億元。台積電收 2,140 元，聯發科、台達電漲逾 5%。",
+   "id": "dollar",
+   "short": "美元走強",
+   "direction": "利空",
+   "score": -1,
+   "title": "美元升至約 22 個月高，10 年期美債殖利率約 5.06%",
+   "confidence": "中",
+   "horizon": "1 週",
+   "fact": "媒體報導美元指數盤中升至 22 個月高；10 年期美債殖利率約 5.06%，較前一天小降。",
    "flow": [
-    "外資與投信回補",
-    "權值股大漲",
-    "年底作帳氣氛"
+    "升息預期升溫",
+    "美元走強",
+    "新興市場資金可能流出"
    ],
-   "why": "法人連續買超，支撐台股。",
-   "priced": "媒體報導外資期貨空單仍超過 10 萬口，漲多後可能震盪。",
+   "why": "美元強勢不利外資留在台股。",
+   "priced": "殖利率高檔已數日，部分已反映。",
+   "stocks": [
+    "2330",
+    "2881"
+   ],
+   "sources": [
+    {
+     "name": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
+    },
+    {
+     "name": "Briefs",
+     "url": "https://www.briefs.co/news/treasury-yields-inch-lower-as-fed-minutes-point-to-more-tigh/"
+    }
+   ]
+  },
+  {
+   "id": "twclose3",
+   "short": "台股漲301點",
+   "direction": "不明",
+   "score": 0,
+   "title": "台股漲 301 點收 39,075 點，外資賣超 164 億元",
+   "confidence": "高",
+   "horizon": "今天",
+   "fact": "12/30 台股盤中一度跌逾 400 點，尾盤翻紅。台積電漲 35 元收 2,175 元，貢獻約九成漲點。外資賣超 164.41 億元，終止連 4 買；台指期淨空單升至約 10.5 萬口。成交值約 4,584 億元，今年次低。",
+   "flow": [
+    "內資撐盤",
+    "指數收高",
+    "外資轉賣、空單增加"
+   ],
+   "why": "指數上漲但外資轉賣，籌碼偏弱。",
+   "priced": "已反映在昨天收盤。",
    "stocks": [
     "2330",
     "2454",
-    "2308",
     "2317"
    ],
    "sources": [
     {
-     "name": "Yahoo 股市",
-     "url": "https://tw.stock.yahoo.com/news/12-29%E9%9B%86%E4%B8%AD%E5%B8%82%E5%A0%B4%E4%B8%89%E5%A4%A7%E6%B3%95%E4%BA%BA%E5%90%88%E8%A8%88%E8%B2%B7%E8%B6%85378-42%E5%84%84%E5%85%83-070500045.html"
+     "name": "東森新聞",
+     "url": "https://news.ebc.net.tw/news/business/588345"
     },
     {
-     "name": "今周刊",
-     "url": "https://www.businesstoday.com.tw/article/category/183008/post/202612290047/"
+     "name": "新頭殼",
+     "url": "https://newtalk.tw/news/view/2026-12-30/1079527"
     }
    ]
   },
   {
-   "id": "twd2",
-   "short": "台幣連4升",
-   "direction": "利多",
-   "score": 1,
-   "title": "新台幣連 4 升，收 33.025 元",
+   "id": "twd3",
+   "short": "台幣止升",
+   "direction": "利空",
+   "score": -1,
+   "title": "新台幣終止連 4 升，收 33.05 元",
    "confidence": "高",
-   "horizon": "數天",
-   "fact": "新台幣 12/29 升 0.6 分收 33.025 元，連 4 升，創近 3 週收盤新高。成交金額 8.55 億美元，創今年新低。",
+   "horizon": "1 週",
+   "fact": "封關前夕外資轉賣超，新台幣 12/30 收 33.05 元，終止連 4 升。",
    "flow": [
-    "外資匯入",
-    "台幣走升",
-    "資金面偏穩"
+    "外資賣超",
+    "台幣小貶",
+    "資金面轉弱"
    ],
-   "why": "台幣升值通常伴隨外資買超。",
-   "priced": "量能極低，可能只是年底調節。",
+   "why": "台幣走勢反映外資進出。",
+   "priced": "幅度小。",
    "stocks": [
     "2330",
     "2881"
    ],
    "sources": [
     {
-     "name": "中央社",
-     "url": "https://www.cna.com.tw/news/afe/202612290274.aspx"
+     "name": "Yahoo 股市",
+     "url": "https://tw.stock.yahoo.com/news/%E5%B0%81%E9%97%9C%E5%89%8D%E5%A4%95%E5%A4%96%E8%B3%87%E8%BD%89%E8%B3%A3%E8%B6%85-%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%B5%82%E6%AD%A2%E9%80%A34%E5%8D%87%E6%94%B633-05%E5%85%83-095001135.html"
+    }
+   ]
+  },
+  {
+   "id": "cyber",
+   "short": "資安股大漲",
+   "company": "谷歌",
+   "direction": "不明",
+   "score": 0,
+   "title": "Google 說明 Gemini 遭入侵細節，美股資安股大漲",
+   "confidence": "中",
+   "horizon": "1 週",
+   "fact": "Alphabet 向主管機關說明，入侵者 12/24–25 進入 Gemini 測試環境並試圖複製兩款模型程式碼，已被阻斷，客戶資料未受影響。媒體報導 FBI 介入調查。CrowdStrike、Palo Alto 等資安股大漲。",
+   "flow": [
+    "AI 資安疑慮",
+    "資金轉向資安股",
+    "AI 大型股承壓"
+   ],
+   "why": "資安風險可能拖累 AI 股評價，也帶動台股資安概念股。",
+   "priced": "昨天台股資安股已有漲停。",
+   "stocks": [
+    "GOOGL",
+    "CRWD",
+    "PANW"
+   ],
+   "sources": [
+    {
+     "name": "Benzinga",
+     "url": "https://www.benzinga.com/markets/tech/26/12/64502816/google-confirms-gemini-code-theft-why-are-palo-alto-networks-and-crowdstrike-rallying"
     },
     {
-     "name": "聯合新聞網",
-     "url": "https://money.udn.com/money/story/5616/9969216"
+     "name": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/why-crowdstrike-stock-climbing-today-164330501.html"
     }
    ]
   },
   {
    "id": "nolaw",
-   "short": "法案將自動生效",
+   "short": "晶片法1/2生效",
    "direction": "利空",
-   "score": -2,
-   "title": "川普改口不簽也不否決，晶片管制法案將自動生效",
+   "score": -1,
+   "title": "晶片出口管制法案預計 1/2 自動生效",
    "confidence": "高",
-   "horizon": "數週",
-   "fact": "川普 12/27 發文表示個人不會簽署晶片出口管制法案，但會讓它生效。依憲法 10 天期限，法案預計 1/2 自動生效，部分媒體寫 1/1。法案限制政府核准先進 AI 晶片賣給中國，並要求盟友限制設備出口；報導指部分措施有緩衝期與國安豁免。",
+   "horizon": "1 個月",
+   "fact": "川普表示不簽也不否決，法案預計 1/2 成為法律。法案限制輝達等對中國出貨，並可能規範台積電等代工產能用途。",
    "flow": [
-    "法案確定落地",
-    "高階晶片與設備出口受限",
-    "半導體股情緒承壓"
+    "法案生效",
+    "對中出貨受限",
+    "晶片股營收有不確定性"
    ],
-   "why": "市場原本猜測川普可能否決，現在確定生效。",
-   "priced": "12/24 表態要簽時已部分反映；12/29 美股晶片股再跌，衝擊看執行細則。",
+   "why": "影響輝達、台積電與設備商的中國業務。",
+   "priced": "市場已討論一週，部分已反映。",
    "stocks": [
-    "2330",
-    "2454",
-    "3711",
     "NVDA",
-    "AMD",
-    "TSM",
-    "AVGO"
+    "2330",
+    "TSM"
    ],
    "sources": [
     {
@@ -671,130 +689,97 @@
      "url": "https://news.ltn.com.tw/news/world/breakingnews/5685417"
     },
     {
-     "name": "NBC News",
-     "url": "https://nbcnews.com/politics/white-house/trump-wont-sign-ai-chip-export-bill-unanimously-passed-cong-rcna616142"
+     "name": "聯合新聞網",
+     "url": "https://udn.com/news/story/6811/9954482"
     }
    ]
   },
   {
-   "id": "china",
-   "short": "中國擬反制",
+   "id": "china2",
+   "short": "中國醞釀反制",
    "direction": "利空",
    "score": -1,
-   "title": "中國商務部揚言反制，媒體報導考慮限制稀土",
-   "confidence": "中",
-   "horizon": "數週",
-   "fact": "中國商務部表示將採取反制措施，並批評美方濫用出口管制。路透引述消息人士報導，北京評估擴大稀土出口限制。中國尚未宣布具體措施。",
+   "title": "媒體報導中國醞釀反制，有人提議針對台積電供應鏈",
+   "confidence": "中低",
+   "horizon": "1 個月",
+   "fact": "中國外交部稱將堅決反制。媒體報導北京可能先採小規模措施；稀土額外管制暫緩期 1 月屆滿。另有中方人士提議從台積電供應鏈下手，目前沒有跡象顯示北京採納。",
    "flow": [
-    "法案生效",
-    "中國可能反制",
-    "供應鏈風險升高"
+    "美中晶片對抗",
+    "反制選項增加",
+    "台積電不確定性升高"
    ],
-   "why": "稀土是晶片與設備的重要原料。",
-   "priced": "屬於未定案的媒體報導，市場尚未充分反映。",
+   "why": "稀土或供應鏈反制會衝擊半導體。",
+   "priced": "尚未定案，市場反映有限。",
    "stocks": [
     "2330",
-    "3711",
-    "AMD"
+    "3711"
    ],
    "sources": [
     {
-     "name": "AJOT（路透獨家）",
-     "url": "https://www.ajot.com/news/exclusive-china-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say"
+     "name": "經濟日報",
+     "url": "https://money.udn.com/money/story/5599/9971816"
     },
     {
-     "name": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/article/china-accuses-us-of-abusing-export-controls-in-response-to-new-chip-restrictions-220146618.html"
+     "name": "鉅亨網",
+     "url": "https://news.cnyes.com/news/id/6709502"
     }
    ]
   },
   {
-   "id": "cuba",
-   "short": "美軍空襲古巴",
-   "direction": "利空",
-   "score": -1,
-   "title": "川普下令空襲古巴哈瓦那港軍事設施",
-   "confidence": "高",
-   "horizon": "數天",
-   "fact": "川普表示下令「精準打擊」哈瓦那港的軍事設施與造船廠，稱該處用來製造無人機。美方官員表示，除非古巴報復，否則沒有進一步攻擊計畫。金價下跌，美元走強。",
-   "flow": [
-    "地緣風險升高",
-    "避險情緒升溫",
-    "風險資產短線承壓"
-   ],
-   "why": "突發軍事行動壓抑美股早盤。",
-   "priced": "12/29 媒體仍列為美股壓力之一；油價沒有大漲。",
-   "stocks": [
-    "AAPL",
-    "NVDA"
-   ],
-   "sources": [
-    {
-     "name": "The Boston Report",
-     "url": "https://thebostonreport.com/2026/12/28/stocks-oil-bonds-december-28-2026-cuba-strike"
-    },
-    {
-     "name": "Forbes 中東",
-     "url": "https://www.forbesmiddleeast.com/money/markets/us-strikes-cuba-as-trump-warns-of-stronger-attack"
-    }
-   ]
-  },
-  {
-   "id": "oil2",
-   "short": "油價高檔震盪",
+   "id": "oil3",
+   "short": "油價震盪",
    "direction": "不明",
    "score": 0,
-   "title": "布蘭特原油在 88 到 90 美元附近震盪",
-   "confidence": "低",
-   "horizon": "數天",
-   "fact": "12/29 報導顯示布蘭特原油約 88.5 到 90 美元。荷莫茲海峽油輪遇襲與美伊對峙支撐油價，但各家報導的當天漲跌方向不一致。",
+   "title": "油價在古巴空襲後回穩，市場關注美伊談判",
+   "confidence": "中",
+   "horizon": "1 週",
+   "fact": "美國空襲古巴後油價只短暫上漲。12/28 布蘭特原油約每桶 90 美元。市場在荷莫茲海峽油輪遇襲與美伊談判期待之間拉鋸。",
    "flow": [
-    "中東風險仍在",
-    "油價維持高檔",
-    "通膨壓力未退"
+    "地緣風險",
+    "油價區間震盪",
+    "通膨壓力未解"
    ],
    "why": "油價影響通膨與升息預期。",
-   "priced": "方向不明確，影響有限。",
+   "priced": "已反映。",
    "stocks": [
     "2412"
    ],
    "sources": [
     {
-     "name": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html"
+     "name": "Ship & Bunker",
+     "url": "https://shipandbunker.com/news/world/308245-us-bombing-of-cuba-and-further-middle-east-hostilities-fail-to-ignite-oil-prices"
     },
     {
-     "name": "FXStreet",
-     "url": "https://www.fxstreet.com/news/canadian-dollar-slips-amid-falling-oil-prices-and-fed-boc-policy-divergence-202612291403"
+     "name": "BBN Times",
+     "url": "https://www.bbntimes.com/financial/oil-price-today-brent-steadies-at-90-63-after-cuba-strike-as-tanker-attacks-meet-hopes-of-iran-talks"
     }
    ]
   },
   {
-   "id": "etf929",
-   "company": "台灣指數公司",
-   "short": "00929換股",
+   "id": "tsmcq",
+   "short": "台積電法說",
+   "company": "台積電",
    "direction": "不明",
    "score": 0,
-   "title": "00929 成分股 16 進 16 出，台積電納入、鴻海刪除",
+   "title": "媒體報導台積電法說會訂 1/14",
    "confidence": "中",
-   "horizon": "數天",
-   "fact": "台灣指數公司 12/28 公布 00929 追蹤指數定期審核結果，成分股 16 進 16 出，台積電納入，鴻海刪除。",
+   "horizon": "1 個月",
+   "fact": "媒體報導台積電將於 1/14 舉行法說會，市場關注營收與毛利率指引。",
    "flow": [
-    "指數調整成分",
-    "ETF 跟著換股",
-    "個股短線買賣壓"
+    "法說會將至",
+    "法人卡位或觀望",
+    "股價波動可能加大"
    ],
-   "why": "高股息 ETF 規模大，換股會帶來被動買賣。",
-   "priced": "名單已公布，生效日前可能已提前反映。",
+   "why": "台積電占大盤權重最大。",
+   "priced": "未反映。",
    "stocks": [
     "2330",
-    "2317",
-    "00929"
+    "TSM"
    ],
    "sources": [
     {
-     "name": "ETtoday 財經",
-     "url": "https://finance.ettoday.net/news/3296109"
+     "name": "今周刊",
+     "url": "https://www.businesstoday.com.tw/article/category/183008/post/202612300026/"
     }
    ]
   },
@@ -803,17 +788,17 @@
    "short": "元旦休市",
    "direction": "不明",
    "score": 0,
-   "title": "本週只有 4 個交易日，1/1 元旦台股、美股休市",
+   "title": "今天台股封關前最後交易日，1/1 台股、美股休市",
    "confidence": "高",
-   "horizon": "本週",
-   "fact": "1/1 元旦台股與美股休市，本週台股交易到 12/31。12/31 是年底最後交易日，晶片法案預計隨後生效。",
+   "horizon": "今天",
+   "fact": "1/1 元旦台股、美股休市，台股 1/4 恢復交易。",
    "flow": [
-    "假期與年底結算",
-    "量能縮小",
-    "作帳與避險並存"
+    "長假前",
+    "部分資金先了結",
+    "量能偏低"
    ],
-   "why": "年底作帳常撐住權值股，但法案帶來不確定性。",
-   "priced": "已知事件。",
+   "why": "假期前常見量縮震盪。",
+   "priced": "已知。",
    "stocks": [
     "0050"
    ],
@@ -852,9 +837,9 @@
   }
  ],
  "scenarios": {
-  "up": "外資續買、台積電守住 2,140 元，指數收平盤以上。",
-  "base": "開低後震盪，指數在 38,300 到 38,800 之間，作帳與獲利了結拉鋸。",
-  "down": "美債殖利率續升或中國宣布稀土反制，台積電跌破 2,100 元，指數回到 38,000 以下。"
+  "up": "台積電續有內資作帳買盤、守住 2,175 元，指數收在 39,000 點以上。",
+  "base": "開低後震盪，指數在 38,400 到 38,900 點之間，外資續賣、內資撐盤。",
+  "down": "外資擴大賣超、台幣轉貶，台積電跌破 2,100 元，指數回到 38,200 點以下。"
  },
  "calendar": [
   {
@@ -902,11 +887,16 @@
    "note": "影響升息預期"
   },
   {
-   "date": "2027-01-15",
+   "date": "2027-01-13",
+   "time": "",
+   "title": "南亞科法說會",
+   "note": "看記憶體報價"
+  },
+  {
+   "date": "2027-01-14",
    "time": "",
    "title": "台積電法說會",
-   "note": "看 AI 需求與資本支出",
-   "approx": "1 月中旬"
+   "note": "媒體報導日期；看營收與毛利率指引"
   },
   {
    "date": "2027-01-18",
@@ -918,7 +908,14 @@
    "date": "2027-01-28",
    "time": "03:00",
    "title": "聯準會利率決議",
-   "note": "1/26–27 會議，市場預期升息"
+   "note": "1/26–27 會議，期貨顯示升息機率約 85%"
+  },
+  {
+   "date": "2027-01-31",
+   "time": "",
+   "title": "中國稀土額外管制暫緩到期",
+   "note": "留意是否恢復實施",
+   "approx": "1 月"
   },
   {
    "date": "2027-02-01",
@@ -3148,7 +3145,8 @@
    "mom": "偏空",
    "why": "依台股 12/30 收盤的漲跌",
    "close": 24729.8184,
-   "miss": "幅度太小：只預測漲 0.10%，方向本來就不明顯"
+   "miss": "幅度太小：只預測漲 0.10%，方向本來就不明顯",
+   "cause": "聯準會紀要偏鷹，強化明年升息預期，科技股連三跌"
   },
   {
    "day": "2026-12-30",
@@ -3162,7 +3160,8 @@
    "mom": "偏空",
    "why": "依台股 12/30 收盤的漲跌",
    "close": 136.67,
-   "miss": "幅度太小：只預測漲 0.23%，方向本來就不明顯"
+   "miss": "幅度太小：只預測漲 0.23%，方向本來就不明顯",
+   "cause": "聯準會紀要偏鷹，晶片股走弱，費半跌 1.49%"
   },
   {
    "day": "2026-12-30",
@@ -3176,7 +3175,8 @@
    "mom": "偏空",
    "why": "依台股 12/30 收盤的漲跌",
    "close": 339.98,
-   "miss": "幅度太小：只預測平盤，方向本來就不明顯"
+   "miss": "幅度太小：只預測平盤，方向本來就不明顯",
+   "cause": "聯準會紀要偏鷹，科技大型股普遍下跌"
   },
   {
    "day": "2026-12-30",
@@ -3203,7 +3203,8 @@
    "mom": "偏空",
    "why": "依台股 12/30 收盤的漲跌",
    "close": 282.05,
-   "miss": "幅度太小：只預測漲 0.12%，方向本來就不明顯"
+   "miss": "幅度太小：只預測漲 0.12%，方向本來就不明顯",
+   "cause": "Gemini 遭入侵疑慮未散，加上聯準會紀要偏鷹"
   },
   {
    "day": "2026-12-30",
@@ -3217,7 +3218,8 @@
    "mom": "偏空",
    "why": "依台股 12/30 收盤的漲跌",
    "close": 271.84,
-   "miss": "幅度太小：只預測漲 0.13%，方向本來就不明顯"
+   "miss": "幅度太小：只預測漲 0.13%，方向本來就不明顯",
+   "cause": "聯準會紀要偏鷹，科技大型股普遍下跌"
   },
   {
    "day": "2026-12-30",
@@ -3231,7 +3233,8 @@
    "mom": "偏空",
    "why": "依台股 12/30 收盤的漲跌",
    "close": 705.19,
-   "miss": "幅度太小：只預測漲 0.10%，方向本來就不明顯"
+   "miss": "幅度太小：只預測漲 0.10%，方向本來就不明顯",
+   "cause": "聯準會紀要偏鷹，科技大型股普遍下跌"
   },
   {
    "day": "2026-12-30",
@@ -3245,7 +3248,8 @@
    "mom": "偏空",
    "why": "依台股 12/30 收盤的漲跌",
    "close": 393.69,
-   "miss": "幅度太小：只預測漲 0.15%，方向本來就不明顯"
+   "miss": "幅度太小：只預測漲 0.15%，方向本來就不明顯",
+   "cause": "聯準會紀要偏鷹，晶片股走弱，費半跌 1.49%"
   },
   {
    "day": "2026-12-30",
@@ -3272,7 +3276,8 @@
    "mom": "偏空",
    "why": "依台股 12/30 收盤的漲跌",
    "close": 341.38,
-   "miss": "大盤走反：那斯達克跌 0.83%，這檔跌 0.35%"
+   "miss": "大盤走反：那斯達克跌 0.83%，這檔跌 0.35%",
+   "cause": "聯準會紀要偏鷹拖累晶片股；跌幅小於大盤原因不明"
   },
   {
    "day": "2026-12-30",
@@ -3286,7 +3291,8 @@
    "mom": "偏空",
    "why": "依台股 12/30 收盤的漲跌",
    "close": 473.05,
-   "miss": "幅度太小：只預測漲 0.27%，方向本來就不明顯"
+   "miss": "幅度太小：只預測漲 0.27%，方向本來就不明顯",
+   "cause": "聯準會紀要偏鷹，晶片股走弱，費半跌 1.49%"
   },
   {
    "day": "2026-12-31",
@@ -3469,11 +3475,13 @@
   "AMZN": "亞馬遜",
   "META": "Meta",
   "AVGO": "博通",
-  "3529": "力旺"
+  "3529": "力旺",
+  "CRWD": "CrowdStrike",
+  "PANW": "Palo Alto"
  },
  "fx": {
-  "rate": 33.025,
-  "time": "12/29 16:00"
+  "rate": 33.05,
+  "time": "12/30 16:00"
  },
  "quotes": {
   "2330": {
@@ -4843,132 +4851,132 @@
    "code": "2330",
    "score": -1,
    "direction": "利空",
-   "text": "夜盤翻黑、ADR 跌 1.56%；外資昨天仍買超。",
+   "text": "夜盤大跌、晶片股走弱；昨天內資作帳撐盤。",
    "news": [
-    "night2",
-    "usclose2",
-    "twclose2"
+    "night3",
+    "usclose3",
+    "twclose3"
    ]
   },
   {
    "code": "2317",
    "score": -1,
    "direction": "利空",
-   "text": "夜盤走弱；00929 換股刪除鴻海。",
+   "text": "跟隨夜盤走弱，外資轉賣。",
    "news": [
-    "night2",
-    "etf929"
+    "night3",
+    "twclose3"
    ]
   },
   {
    "code": "2454",
-   "score": 0,
-   "direction": "不明",
-   "text": "昨天大漲 5.8%、外資買超；今天跟著夜盤回檔。",
+   "score": -1,
+   "direction": "利空",
+   "text": "升息預期壓抑高價電子股。",
    "news": [
-    "twclose2",
-    "night2"
+    "night3",
+    "fedmin"
    ]
   },
   {
    "code": "2308",
    "score": -1,
    "direction": "利空",
-   "text": "昨天大漲逾 5%，AI 疑慮可能引發獲利了結。",
+   "text": "AI 股走弱，美元強勢。",
    "news": [
-    "usclose2",
-    "twclose2"
+    "usclose3",
+    "dollar"
    ]
   },
   {
    "code": "2382",
    "score": -1,
    "direction": "利空",
-   "text": "AI 交易疑慮升溫，伺服器股情緒轉弱。",
+   "text": "AI 資安疑慮與科技股賣壓。",
    "news": [
-    "usclose2",
-    "gemini"
+    "usclose3",
+    "cyber"
    ]
   },
   {
    "code": "3711",
    "score": -1,
    "direction": "利空",
-   "text": "費半跌 1.94%，封測股承壓。",
+   "text": "費半跌 1.49%；中國反制疑慮。",
    "news": [
-    "usclose2",
-    "china"
+    "usclose3",
+    "china2"
    ]
   },
   {
    "code": "2881",
    "score": 0,
    "direction": "不明",
-   "text": "殖利率上升有利利差，但大盤偏弱。",
+   "text": "升息有利利差，但大盤偏弱。",
    "news": [
-    "yield",
-    "twd2"
+    "fedmin",
+    "dollar"
    ]
   },
   {
    "code": "2412",
    "score": 0,
    "direction": "不明",
-   "text": "沒有新消息；屬防禦股。",
+   "text": "防禦股，受影響小。",
    "news": [
-    "oil2"
+    "holiday"
    ]
   },
   {
    "code": "NVDA",
    "score": -1,
    "direction": "利空",
-   "text": "晶片股走弱，法案即將生效。",
+   "text": "跌 2.46%；法案 1/2 生效。",
    "news": [
-    "usclose2",
+    "usclose3",
     "nolaw"
    ]
   },
   {
    "code": "GOOGL",
-   "score": -2,
-   "direction": "利空",
-   "text": "Gemini 程式碼遭竊，影響範圍仍不清楚。",
-   "news": [
-    "gemini"
-   ]
-  },
-  {
-   "code": "MU",
    "score": -1,
    "direction": "利空",
-   "text": "12/29 跌 4.54%，領跌晶片股。",
+   "text": "Gemini 遭入侵疑慮未散。",
    "news": [
-    "usclose2"
+    "cyber"
    ]
   },
   {
    "code": "TSM",
    "score": -1,
    "direction": "利空",
-   "text": "ADR 跌 1.56%，晶片股賣壓延續。",
+   "text": "ADR 跌 0.35%，跌幅小於大盤。",
    "news": [
-    "usclose2",
+    "usclose3",
     "nolaw"
    ]
   },
   {
-   "code": "AVGO",
+   "code": "META",
    "score": -1,
    "direction": "利空",
-   "text": "跌 1.52%，殖利率上升壓抑 AI 股。",
+   "text": "跌 2.34%，升息預期壓抑科技股。",
    "news": [
-    "usclose2",
-    "yield"
+    "fedmin",
+    "usclose3"
+   ]
+  },
+  {
+   "code": "CRWD",
+   "score": 1,
+   "direction": "利多",
+   "text": "資安事件增加，資安股大漲。",
+   "news": [
+    "cyber"
    ]
   }
  ],
- "updated": "2026-12-30T13:41:00+08:00",
+ "updated": "2026-12-31T07:55:00+08:00",
  "div": {
   "2330": [
    [
