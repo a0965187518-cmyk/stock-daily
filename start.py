@@ -1,4 +1,4 @@
-"""開啟股市日報：python start.py（網頁要透過本機伺服器才讀得到 data.json）"""
+"""開啟預測股票日報：python start.py（網頁要透過本機伺服器才讀得到 data.json）"""
 import functools, http.server, json, pathlib, socket, urllib.request, webbrowser
 PORT = 3200
 URL = f"http://127.0.0.1:{PORT}/"

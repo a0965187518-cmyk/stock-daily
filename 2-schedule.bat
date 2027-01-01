@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-title 股市新聞影響日報 - 雲端自動更新
+title 預測股票日報 - 雲端自動更新
 set "GH=C:\Program Files\GitHub CLI\gh.exe"
 echo 每個台股交易日由 GitHub 自動更新（07:30 預測、14:40 對帳），電腦不用開。
 echo.

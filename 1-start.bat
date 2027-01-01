@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-title 股市新聞影響日報（使用期間請不要關閉）
+title 預測股票日報（使用期間請不要關閉）
 where python >nul 2>nul
 if errorlevel 1 (
   echo [錯誤] 找不到 Python，請先到 https://www.python.org 安裝 3.9 以上版本

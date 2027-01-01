@@ -30,7 +30,7 @@ foreach ($job in @(@{Name = "StockDaily-AM"; Mode = "am"; Time = $AmTime }, @{Na
     $action = New-ScheduledTaskAction -Execute $py -Argument "`"$root\tools\auto.py`" $($job.Mode)" -WorkingDirectory $root
     $trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek $days -At $job.Time
     Register-ScheduledTask -TaskName $job.Name -Action $action -Trigger $trigger -Settings $settings `
-        -Description "股市新聞影響日報：自動更新股價、預測與對帳（$($job.Mode)）" -Force | Out-Null
+        -Description "預測股票日報：自動更新股價、預測與對帳（$($job.Mode)）" -Force | Out-Null
     Write-Output "已建立 $($job.Name)：週一到週五 $($job.Time)"
 }
 Write-Output "執行紀錄在 $root\logs\。時間以這台電腦的時鐘為準，請確認系統時區是台北。"

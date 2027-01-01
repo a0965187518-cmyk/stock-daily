@@ -92,7 +92,7 @@ def main():
     kind = sys.argv[1] if len(sys.argv) > 1 else "tw-am"
     if kind == "fail":
         url = sys.argv[2] if len(sys.argv) > 2 else ""
-        lines = ["⚠️ 股市日報今天自動更新失敗", "網頁可能還是舊資料。", url]
+        lines = ["⚠️ 預測股票日報今天自動更新失敗", "網頁可能還是舊資料。", url]
     else:
         D = json.loads((ROOT / "web" / "data.json").read_text("utf-8"))
         lines = KINDS[kind](D)
