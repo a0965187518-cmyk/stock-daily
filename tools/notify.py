@@ -78,7 +78,9 @@ def us_am(D):
 
 def us_close(D):
     F = D["forecast"]["us"]
-    if not any(r.get("close") is not None for r in F.get("rows", [])):
+    # 台股休市那天沒有新的美股預測，forecast 還是上一次的：不可把舊結果再發一次
+    latest = next((m["dates"][-1] for m in D["markets"]["idx"] if m["code"] == "IXIC"), None)
+    if F.get("date") != latest or not any(r.get("close") is not None for r in F.get("rows", [])):
         return ["🔔 美股已收盤", "這天沒有美股預測，沒有對答案。"]
     return [f"🔔 {day_of(F)} 美股對答案", ""] + result_lines(F, ("IXIC", "NVDA", "TSM"), D)
 
